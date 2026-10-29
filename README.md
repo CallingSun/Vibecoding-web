@@ -1,28 +1,38 @@
-# RoPhim – giao diện xem phim
+# RoPhim — giao diện xem phim
 
-Website tĩnh cho bài tập môn Thiết kế Web.
+Website tĩnh mô phỏng nền tảng khám phá và xem phim, thực hiện cho bài tập lớn môn Thiết kế Web.
 
-## Công nghệ
+## Chức năng nổi bật
 
-- HTML5 semantic
-- CSS3 thuần
-- Bootstrap 5 qua CDN
-- Bootstrap Icons qua CDN
-- JavaScript thuần cho các tương tác minh hoạ (không dùng framework)
+- Banner phim nổi bật, danh mục, tìm kiếm và lịch chiếu.
+- Lọc/sắp xếp phim theo thể loại, quốc gia, điểm đánh giá và năm phát hành.
+- Xem thông tin phim, chọn tập và lưu danh sách yêu thích bằng `localStorage`.
+- Giao diện responsive cho điện thoại, máy tính bảng và desktop.
 
-## Cấu trúc
+## Công nghệ sử dụng
 
-```text
-index.html                 Trang chủ
-pages/category.html        Danh mục phim
-pages/search.html          Tìm kiếm
-pages/movie-detail.html    Thông tin phim
-pages/watch.html           Trang xem phim
-pages/favorites.html       Danh sách yêu thích
-pages/about.html           Giới thiệu dự án
-assets/css/                CSS chia theo vai trò
-assets/images/             Logo và poster
-assets/js/app.js           Slider, tìm kiếm, lọc, yêu thích và chọn tập demo
+- HTML5, CSS3 và JavaScript thuần.
+- [Bootstrap 5.3.3](https://getbootstrap.com/) và Bootstrap Icons qua CDN.
+- Font [Quicksand](https://fonts.google.com/specimen/Quicksand) qua Google Fonts.
+
+## Cách chạy dự án
+
+Mở `index.html` bằng trình duyệt, hoặc chạy máy chủ tĩnh:
+
+```bash
+python -m http.server 4173
 ```
 
-Mở `index.html` bằng trình duyệt để bắt đầu xem giao diện.
+Sau đó truy cập `http://localhost:4173`.
+
+## Cấu trúc thư mục
+
+```text
+index.html          Trang chủ
+pages/              Các trang danh mục, tìm kiếm, chi tiết, xem phim, yêu thích,
+                    lịch chiếu, diễn viên và giới thiệu
+assets/css/         CSS giao diện và responsive
+assets/images/      Poster, hình nền phim
+assets/logo/        Logo
+assets/js/app.js    Các tương tác phía trình duyệt
+```

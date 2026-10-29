@@ -368,7 +368,7 @@
   background: var(--surface);
   text-align: center;
 }
-.empty-state i {
+.empty-state > i {
   display: grid;
   place-items: center;
   width: 52px;

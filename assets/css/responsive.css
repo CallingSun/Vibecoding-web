@@ -206,6 +206,13 @@
 }
 
 @media (max-width: 420px) {
+  .section-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .section-heading .view-all {
+    padding-bottom: 0.2rem;
+  }
   .header-actions .search-link {
     display: none;
   }

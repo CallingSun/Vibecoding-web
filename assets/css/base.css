@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap");
+
 :root {
   --bg: #090b23;
   --bg-soft: #101433;
@@ -24,7 +26,7 @@
   --bs-link-color: var(--accent);
   --bs-link-hover-color: var(--accent-strong);
   --bs-font-sans-serif:
-    Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 * {
@@ -33,11 +35,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  min-width: 320px;
+  width: 100%;
   margin: 0;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: var(--bs-font-sans-serif);
@@ -100,6 +104,9 @@ select {
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.25rem;
+}
+.section-heading > div {
+  min-width: 0;
 }
 
 .section-heading h1,
