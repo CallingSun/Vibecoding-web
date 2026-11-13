@@ -224,6 +224,17 @@
   .about-card--feature {
     min-height: 0;
   }
+  .actors-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .actors-search {
+    width: 100%;
+  }
+  .actors-count {
+    padding-left: 0.1rem;
+  }
   .footer-main {
     padding-top: 2rem;
   }

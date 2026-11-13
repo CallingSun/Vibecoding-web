@@ -1,22 +1,24 @@
-@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap");
 
 :root {
-  --bg: #090b23;
-  --bg-soft: #101433;
-  --surface: #171d42;
-  --surface-2: #22295a;
-  --line: rgba(255, 255, 255, 0.1);
-  --text: #f8f8ff;
-  --muted: #b6bdd8;
-  --accent: #ffad1c;
-  --accent-strong: #ffc452;
-  --accent-rgb: 255, 173, 28;
-  --accent-ink: #141530;
-  --brand-blue: #2d307c;
-  --brand-blue-light: #7f89ff;
-  --success: #68d9a0;
-  --danger: #ff8293;
-  --shadow: 0 18px 42px rgba(1, 2, 15, 0.38);
+  --bg: #090d1a;
+  --bg-soft: #10182b;
+  --surface: #151f35;
+  --surface-2: #1d2943;
+  --line: rgba(206, 218, 241, 0.12);
+  --text: #f5f7fb;
+  --muted: #aeb9ce;
+  --accent: #f4ad35;
+  --accent-strong: #ffd078;
+  --accent-rgb: 244, 173, 53;
+  --accent-ink: #1b1b20;
+  --brand-blue: #34427f;
+  --brand-blue-light: #a8b1ff;
+  --success: #72d9a0;
+  --danger: #ff8995;
+  --shadow: 0 18px 42px rgba(1, 5, 16, 0.38);
+  --font-body:
+    "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --bs-body-bg: var(--bg);
   --bs-body-color: var(--text);
   --bs-secondary-color: var(--muted);
@@ -25,8 +27,7 @@
   --bs-primary-rgb: var(--accent-rgb);
   --bs-link-color: var(--accent);
   --bs-link-hover-color: var(--accent-strong);
-  --bs-font-sans-serif:
-    "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bs-font-sans-serif: var(--font-body);
 }
 
 * {
@@ -44,12 +45,12 @@ body {
   overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--bs-font-sans-serif);
+  font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.62;
 }
 
-body::selection {
+::selection {
   background: var(--accent);
   color: var(--accent-ink);
 }
@@ -114,7 +115,8 @@ select {
 .section-heading h3 {
   margin: 0;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
 }
 .section-heading h1 {
   font-size: clamp(1.8rem, 4vw, 2.5rem);
@@ -177,7 +179,8 @@ select {
   transition:
     transform 0.2s ease,
     background 0.2s ease,
-    border-color 0.2s ease;
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn-accent {
@@ -188,6 +191,7 @@ select {
 .btn-accent:hover {
   background: var(--accent-strong);
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.2);
 }
 .btn-ghost {
   border: 1px solid var(--line);
@@ -198,8 +202,26 @@ select {
   border-color: rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.1);
 }
+.btn-accent:active,
+.btn-ghost:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
 
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
+}
+
+button:not(:disabled),
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
 }

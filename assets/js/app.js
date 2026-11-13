@@ -354,6 +354,39 @@ function initCatalogFilters() {
   applyFilter(filterFromUrl || "all");
 }
 
+function initActorSearch() {
+  const searchInput = document.querySelector("[data-actor-search]");
+  const cards = [...document.querySelectorAll("[data-actor-card]")];
+  const count = document.querySelector("[data-actor-count]");
+  const emptyState = document.querySelector("[data-actor-empty]");
+
+  if (!searchInput || cards.length === 0 || !count || !emptyState) return;
+
+  const normalizeText = (value) =>
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[đĐ]/g, "d")
+      .replace(/\s+/g, " ")
+      .toLocaleLowerCase("vi");
+
+  const filterActors = () => {
+    const query = normalizeText(searchInput.value.trim());
+    let visibleCards = 0;
+
+    cards.forEach((card) => {
+      const matches = normalizeText(card.textContent).includes(query);
+      card.parentElement.hidden = !matches;
+      if (matches) visibleCards += 1;
+    });
+
+    count.textContent = `${visibleCards} gợi ý`;
+    emptyState.hidden = visibleCards > 0;
+  };
+
+  searchInput.addEventListener("input", filterActors);
+}
+
 function initEpisodePicker() {
   const episodeButtons = document.querySelectorAll("[data-episode]");
   const watchTitle = document.querySelector("[data-watch-title]");
@@ -514,6 +547,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderFavoritesPage();
   initSearch();
   initCatalogFilters();
+  initActorSearch();
   initEpisodePicker();
   initCommentCarousel();
   initNavigationMenus();
