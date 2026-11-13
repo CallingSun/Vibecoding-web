@@ -185,6 +185,45 @@
   .detail-copy .description {
     text-align: left;
   }
+  .about-hero {
+    padding-bottom: 2.8rem;
+  }
+  .about-hero .site-breadcrumb {
+    margin-bottom: 1.35rem;
+  }
+  .about-hero__title {
+    font-size: clamp(2.35rem, 10vw, 3.25rem);
+  }
+  .about-hero__lead {
+    font-size: 1rem;
+  }
+  .about-hero__facts {
+    gap: 0.55rem 0.85rem;
+  }
+  .about-art {
+    min-height: 360px;
+    border-radius: 1rem;
+  }
+  .about-art__poster {
+    width: 31%;
+  }
+  .about-art__poster--one {
+    left: 5%;
+  }
+  .about-art__poster--two {
+    left: 34%;
+  }
+  .about-art__poster--three {
+    right: 4%;
+  }
+  .about-art__note {
+    top: 5%;
+    right: 4%;
+    font-size: 0.68rem;
+  }
+  .about-card--feature {
+    min-height: 0;
+  }
   .footer-main {
     padding-top: 2rem;
   }
@@ -225,9 +264,23 @@
     font-size: 0.9rem;
   }
   .movie-card__title {
-    font-size: 0.86rem;
+    font-size: 0.9rem;
   }
   .movie-card__sub {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
+  }
+  .about-art {
+    min-height: 300px;
+  }
+  .about-art__poster {
+    width: 32%;
+  }
+  .about-art__poster figcaption {
+    font-size: 0.62rem;
+  }
+  .about-art__note {
+    gap: 0.3rem;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.62rem;
   }
 }

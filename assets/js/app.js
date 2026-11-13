@@ -440,6 +440,32 @@ function initSchedule() {
   const items = [...document.querySelectorAll("[data-schedule-item]")];
   const message = document.querySelector("[data-schedule-message]");
 
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const sunday = new Date(today);
+  sunday.setDate(sunday.getDate() + ((7 - sunday.getDay()) % 7));
+  const dates = { today, tomorrow, weekend: sunday };
+  const formatDate = (date) =>
+    `${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")}`;
+  const setDateTime = (time, date) => {
+    const [hours, minutes] = time.textContent.trim().split(":");
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    time.dateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+  };
+
+  tabs.forEach((tab) => {
+    const dateLabel = tab.querySelector("small");
+    const date = dates[tab.dataset.scheduleDay];
+    if (dateLabel && date) dateLabel.textContent = formatDate(date);
+  });
+  document.querySelectorAll(".home-schedule .schedule-item time").forEach((time) => {
+    setDateTime(time, today);
+  });
+
   if (tabs.length === 0 || items.length === 0) return;
 
   const labels = {
@@ -458,6 +484,8 @@ function initSchedule() {
     items.forEach((item) => {
       const isVisible = item.dataset.scheduleItem.split(" ").includes(day);
       item.hidden = !isVisible;
+      const time = item.querySelector("time");
+      if (time) setDateTime(time, dates[day]);
       if (isVisible) visibleItems += 1;
     });
     if (message) {

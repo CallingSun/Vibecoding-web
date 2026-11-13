@@ -25,6 +25,9 @@ python -m http.server 4173
 
 Sau đó truy cập `http://localhost:4173`.
 
+Trang xem phim hiện dùng khung xem trước vì dự án chưa có nguồn video phù hợp. Có thể tích hợp
+nguồn phát hợp lệ vào `pages/watch.html` khi có nội dung video.
+
 ## Cấu trúc thư mục
 
 ```text
