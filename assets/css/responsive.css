@@ -83,7 +83,8 @@
     gap: 0.7rem;
   }
   .brand img {
-    width: 116px;
+    width: auto;
+    height: 42px;
   }
   .mobile-menu-panel {
     inset: 62px 0 auto;
@@ -255,6 +256,18 @@
   }
 }
 
+@media (max-width: 575.98px) {
+  .video-local-preview__play {
+    min-width: 56px;
+    width: 56px;
+    min-height: 56px;
+    height: 56px;
+  }
+  .video-local-preview__content h2 {
+    font-size: 1.15rem;
+  }
+}
+
 @media (max-width: 420px) {
   .section-heading {
     align-items: flex-start;
@@ -262,9 +275,6 @@
   }
   .section-heading .view-all {
     padding-bottom: 0.2rem;
-  }
-  .header-actions .search-link {
-    display: none;
   }
   .hero-actions .btn-ghost {
     padding-inline: 0.75rem;

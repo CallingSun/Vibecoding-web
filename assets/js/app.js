@@ -1,69 +1,243 @@
-/*
-  Client-side interactions for the RoPhim interface.
-  Each feature is intentionally independent so the file stays easy to maintain.
-*/
-
-const MOVIES = [
-  {
-    id: "can-this-love-be-translated",
-    title: "Tiếng yêu này anh dịch được không?",
-    originalTitle: "Can This Love Be Translated?",
-    image: "korean-romance/can-this-love-be-translated.webp",
-    backdrop: "korean-romance/can-this-love-be-translated-backdrop.webp",
-    score: "8.6",
-    year: "2026",
-    duration: "12 tập",
-    status: "T16",
-    summary:
-      "Một cuộc gặp gỡ tình cờ biến những khác biệt về ngôn ngữ thành khởi đầu dịu dàng cho một chuyện tình không ai ngờ tới.",
-  },
-  {
-    id: "my-bias-my-boss",
-    title: "Sếp Chính Là Thần Tượng",
-    originalTitle: "My Bias, My Boss",
-    image: "korean-romance/my-bias-my-boss.webp",
-    backdrop: "korean-romance/my-bias-my-boss-backdrop.webp",
-    score: "8.3",
-    year: "2026",
-    duration: "1 giờ 10 phút / tập",
-    status: "T16",
-    summary:
-      "Một cô gái vào công ty thời trang để được gần thần tượng, rồi liên tục chạm mặt vị CEO lạnh lùng nhưng tốt bụng.",
-  },
-  {
-    id: "serendipitys-embrace",
-    title: "Phải Chăng Là Định Mệnh?",
-    originalTitle: "Serendipity's Embrace",
-    image: "korean-romance/serendipitys-embrace.webp",
-    backdrop: "korean-romance/serendipitys-embrace-backdrop.webp",
-    score: "8.4",
-    year: "2024",
-    duration: "8 tập",
-    status: "T13",
-    summary:
-      "Sau nhiều năm, một mối tình đầu chưa kịp nói thành lời lại đưa hai người trở về cùng một nơi chốn.",
-  },
-  {
-    id: "seven-days-of-romance",
-    title: "7 Ngày Lãng Mạn",
-    originalTitle: "7 Days of Romance",
-    image: "korean-romance/seven-days-of-romance.jpg",
-    backdrop: "korean-romance/seven-days-of-romance-backdrop.jpg",
-    score: "8.1",
-    year: "2020",
-    duration: "10 tập",
-    status: "T16",
-    summary:
-      "Một cuộc hoán đổi bất ngờ khiến hai cô gái phải sống cuộc đời của nhau, kéo theo những rung động không thể lường trước.",
-  },
-];
-
 const HERO_INTERVAL_MS = 5000;
+let playerPreviewTemplate;
+const categoryLabels = {
+  all: "Tất cả",
+  action: "Hành động",
+  animation: "Hoạt hình",
+  comedy: "Hài hước",
+  crime: "Hình sự",
+  documentary: "Tài liệu",
+  family: "Gia đình",
+  fantasy: "Viễn tưởng",
+  historical: "Cổ trang",
+  china: "Trung Quốc",
+  japan: "Nhật Bản",
+  korea: "Hàn Quốc",
+  music: "Âm nhạc",
+  mystery: "Bí ẩn",
+  psychology: "Tâm lý",
+  romance: "Tình cảm",
+  school: "Học đường",
+  series: "Phim bộ",
+  single: "Phim lẻ",
+  short: "Phim ngắn",
+  thriller: "Kinh dị",
+  thailand: "Thái Lan",
+  usa: "Âu Mỹ",
+  vietnam: "Việt Nam",
+};
 
 const assetPath = () =>
   window.location.pathname.includes("/pages/")
     ? "../assets/images/posters/"
     : "assets/images/posters/";
+
+const getMovie = (id) => MOVIES.find((movie) => movie.id === id);
+
+const getEpisodeSource = (id, episode = 1) => {
+  const sources = getMovie(id)?.sources || [];
+  return sources[episode - 1] || sources[0];
+};
+
+const getWatchParams = () => {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  const episode = Number(params.get("tap"));
+
+  if (!id || !getMovie(id)) return null;
+
+  return {
+    id,
+    tap: Number.isInteger(episode) && episode > 0 ? episode : 1,
+  };
+};
+
+const pickSource = (movie, episode) => getEpisodeSource(movie.id, episode);
+
+const renderPlayer = (source, movie, episode) => {
+  const OPEN_IN_NEW_TAB = true;
+  const frame = document.querySelector(".video-frame");
+  if (!frame) return;
+
+  if (!playerPreviewTemplate) {
+    playerPreviewTemplate = frame
+      .querySelector(".video-local-preview")
+      ?.cloneNode(true);
+  }
+
+  const showPreview = (message, disablePlay = false) => {
+    const preview = playerPreviewTemplate?.cloneNode(true) || document.createElement("div");
+    preview.classList.add("video-local-preview");
+    let content = preview.querySelector(".video-local-preview__content");
+    if (!content) {
+      content = document.createElement("div");
+      content.className = "video-local-preview__content";
+      preview.append(content);
+    }
+
+    const badge = content.querySelector(".pill");
+    if (badge) badge.textContent = `Tập ${episode}`;
+    const heading = content.querySelector("h2");
+    if (heading) heading.textContent = movie.title;
+    content.querySelectorAll("p").forEach((description) => description.remove());
+
+    const playButton = content.querySelector(".video-local-preview__play");
+    if (disablePlay && playButton) {
+      playButton.setAttribute("role", "button");
+      playButton.setAttribute("aria-disabled", "true");
+      playButton.removeAttribute("aria-hidden");
+    }
+
+    if (message) {
+      let previewMessage = content.querySelector(".video-local-preview__message");
+      if (!previewMessage) {
+        previewMessage = document.createElement("div");
+        previewMessage.className = "video-local-preview__message";
+        content.append(previewMessage);
+      }
+      previewMessage.textContent = message;
+    } else {
+      content.querySelector(".video-local-preview__message")?.remove();
+    }
+    frame.replaceChildren(preview);
+    return preview;
+  };
+
+  const addPreviewPlayLink = (preview, href) => {
+    const content = preview.querySelector(".video-local-preview__content");
+    const playButton = content.querySelector(".video-local-preview__play");
+    const link = document.createElement("a");
+    link.className = "video-local-preview__play";
+    link.setAttribute("href", href);
+    const label = `Phát ${movie.title} · Tập ${episode}`;
+    link.setAttribute("aria-label", label);
+    link.setAttribute("title", label);
+    if (OPEN_IN_NEW_TAB) {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    }
+
+    const icon = document.createElement("i");
+    icon.className = "bi bi-play-fill";
+    icon.setAttribute("aria-hidden", "true");
+    link.append(icon);
+    if (playButton) {
+      playButton.replaceWith(link);
+    } else {
+      content.append(link);
+    }
+  };
+
+  if (!source || typeof source !== "object") {
+    showPreview("Tập này sắp cập nhật", true);
+    return;
+  }
+
+  if (source.type === "youtube" && typeof source.src === "string" && /^[\w-]{11}$/.test(source.src)) {
+    if (window.location.protocol === "file:") {
+      const preview = showPreview(
+        "Cần chạy qua máy chủ cục bộ (python -m http.server 4173) để xem trailer",
+      );
+      addPreviewPlayLink(
+        preview,
+        `https://www.youtube.com/watch?v=${source.src}`,
+      );
+      return;
+    }
+
+    const iframe = document.createElement("iframe");
+    iframe.setAttribute(
+      "src",
+      `https://www.youtube-nocookie.com/embed/${source.src}?rel=0&modestbranding=1`,
+    );
+    iframe.setAttribute("title", movie.title);
+    iframe.setAttribute(
+      "allow",
+      "accelerometer; autoplay; encrypted-media; picture-in-picture",
+    );
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("loading", "lazy");
+    frame.replaceChildren(iframe);
+    return;
+  }
+
+  if (
+    source.type === "mp4" &&
+    typeof source.src === "string" &&
+    /^assets\/videos\/[\w.-]+\.mp4$/.test(source.src)
+  ) {
+    const assetPrefix = window.location.pathname.includes("/pages/") ? "../" : "";
+    const video = document.createElement("video");
+    video.setAttribute("controls", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("preload", "metadata");
+    if (
+      typeof source.poster === "string" &&
+      /^assets\/images\/posters\/[\w./-]+\.(?:webp|jpe?g|png)$/i.test(source.poster) &&
+      !source.poster.includes("..")
+    ) {
+      video.setAttribute("poster", `${assetPrefix}${source.poster}`);
+    }
+
+    const videoSource = document.createElement("source");
+    videoSource.setAttribute("src", `${assetPrefix}${source.src}`);
+    videoSource.setAttribute("type", "video/mp4");
+    video.append(videoSource);
+
+    if (
+      typeof source.subtitle === "string" &&
+      /^assets\/videos\/[\w.-]+\.vtt$/.test(source.subtitle)
+    ) {
+      const track = document.createElement("track");
+      track.setAttribute("kind", "subtitles");
+      track.setAttribute("srclang", "vi");
+      track.setAttribute("label", "Tiếng Việt");
+      track.setAttribute("default", "");
+      track.setAttribute("src", `${assetPrefix}${source.subtitle}`);
+      video.append(track);
+    }
+
+    video.addEventListener("ended", () => {
+      if (episode >= movie.episodes) return;
+      document
+        .querySelector(`.episode-list [data-episode="${episode + 1}"]`)
+        ?.click();
+    });
+    frame.replaceChildren(video);
+    return;
+  }
+
+  if (
+    source.type === "external" &&
+    typeof source.src === "string" &&
+    source.src.startsWith("https://")
+  ) {
+    const preview = showPreview("");
+    addPreviewPlayLink(preview, source.src);
+    return;
+  }
+
+  showPreview("Tập này sắp cập nhật", true);
+};
+
+const moviePageUrl = (id) => {
+  const prefix = window.location.pathname.includes("/pages/") ? "" : "pages/";
+  return `${prefix}movie-detail.html?id=${encodeURIComponent(id)}`;
+};
+
+const watchUrl = (id, ep = 1) => {
+  const prefix = window.location.pathname.includes("/pages/") ? "" : "pages/";
+  return `${prefix}watch.html?id=${encodeURIComponent(id)}&tap=${encodeURIComponent(ep)}`;
+};
+
+const escapeHtml = (text) =>
+  String(text).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
 
 const getSavedMovies = () => {
   try {
@@ -92,10 +266,10 @@ function setFavoriteButton(button, saved) {
 
 function initFavorites() {
   document.querySelectorAll("[data-favorite]").forEach((button) => {
-    const { favorite: movieId } = button.dataset;
-    setFavoriteButton(button, isFavorite(movieId));
+    setFavoriteButton(button, isFavorite(button.dataset.favorite));
 
     button.addEventListener("click", () => {
+      const movieId = button.dataset.favorite;
       const savedMovies = getSavedMovies();
       const updatedMovies = savedMovies.includes(movieId)
         ? savedMovies.filter((id) => id !== movieId)
@@ -123,7 +297,7 @@ function renderFavoritesPage() {
     card.className = "col";
     card.innerHTML = `
       <article class="movie-card">
-        <a href="movie-detail.html" class="movie-card__poster">
+        <a href="${moviePageUrl(movie.id)}" class="movie-card__poster">
           <img src="${assetPath()}${movie.image}" alt="${movie.title}">
           <span class="movie-card__status">${movie.status}</span>
           <span class="movie-card__quality">HD</span>
@@ -156,12 +330,15 @@ function renderFavoritesPage() {
 }
 
 function initHeroSlider() {
+  const heroMovies = MOVIES.filter((movie) => movie.backdrop);
   const hero = document.querySelector("[data-hero]");
   const backdrop = document.querySelector("[data-hero-image]");
   const title = document.querySelector("[data-hero-title]");
   const meta = document.querySelector("[data-hero-meta]");
   const summary = document.querySelector("[data-hero-summary]");
   const dots = document.querySelector("[data-hero-dots]");
+  const heroWatch = document.querySelector("[data-hero-watch]");
+  const heroInfo = document.querySelector("[data-hero-info]");
 
   if (!hero || !backdrop || !title || !meta || !summary || !dots) return;
 
@@ -170,14 +347,16 @@ function initHeroSlider() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const renderHero = (index) => {
-    const movie = MOVIES[index];
+    const movie = heroMovies[index];
     hero.classList.add("is-switching");
 
     window.setTimeout(() => {
       backdrop.src = `${assetPath()}${movie.backdrop || movie.image}`;
       backdrop.alt = "";
       title.textContent = movie.title;
-      meta.innerHTML = `<span><i class="bi bi-star-fill text-accent"></i> ${movie.score}</span><span>${movie.year}</span><span>${movie.duration}</span><span class="pill pill--accent">${movie.status}</span>`;
+      if (heroWatch) heroWatch.href = watchUrl(movie.id);
+      if (heroInfo) heroInfo.href = moviePageUrl(movie.id);
+      meta.innerHTML = `<span class="hero-meta__badge"><i class="bi bi-star-fill text-accent" aria-hidden="true"></i> ${movie.score}</span><span class="hero-meta__badge">${movie.year}</span><span class="hero-meta__badge">${movie.duration}</span><span class="hero-meta__badge hero-meta__badge--accent">${movie.status}</span>`;
       summary.textContent = movie.summary;
       dots.querySelectorAll("button").forEach((dot, dotIndex) => {
         dot.setAttribute("aria-current", String(dotIndex === index));
@@ -190,13 +369,13 @@ function initHeroSlider() {
     window.clearInterval(timerId);
     if (!reduceMotion) {
       timerId = window.setInterval(() => {
-        currentIndex = (currentIndex + 1) % MOVIES.length;
+        currentIndex = (currentIndex + 1) % heroMovies.length;
         renderHero(currentIndex);
       }, HERO_INTERVAL_MS);
     }
   };
 
-  MOVIES.forEach((movie, index) => {
+  heroMovies.forEach((movie, index) => {
     const dot = document.createElement("button");
     dot.type = "button";
     dot.className = "hero-dot";
@@ -268,32 +447,6 @@ function initCatalogFilters() {
   if (filterLinks.length === 0 || cards.length === 0 || !count || !status || !sortSelect) return;
 
   const originalOrder = new Map(cards.map((card, index) => [card, index]));
-  const categoryLabels = {
-    all: "Tất cả",
-    action: "Hành động",
-    animation: "Hoạt hình",
-    comedy: "Hài hước",
-    crime: "Hình sự",
-    documentary: "Tài liệu",
-    family: "Gia đình",
-    fantasy: "Viễn tưởng",
-    historical: "Cổ trang",
-    china: "Trung Quốc",
-    japan: "Nhật Bản",
-    korea: "Hàn Quốc",
-    music: "Âm nhạc",
-    mystery: "Bí ẩn",
-    psychology: "Tâm lý",
-    romance: "Tình cảm",
-    school: "Học đường",
-    series: "Phim bộ",
-    single: "Phim lẻ",
-    short: "Phim ngắn",
-    thriller: "Kinh dị",
-    thailand: "Thái Lan",
-    usa: "Âu Mỹ",
-    vietnam: "Việt Nam",
-  };
   let currentCategory = "all";
 
   const updateStatus = () => {
@@ -387,37 +540,329 @@ function initActorSearch() {
   searchInput.addEventListener("input", filterActors);
 }
 
-function initEpisodePicker() {
-  const episodeButtons = document.querySelectorAll("[data-episode]");
+function initMovieDetailPage() {
+  const title = document.querySelector("[data-detail-title]");
+  const page = title?.closest("main");
+  if (!page) return;
+  const movieId = new URLSearchParams(window.location.search).get("id");
+  const movie = movieId ? getMovie(movieId) : undefined;
+  const pageSections = page.querySelectorAll(".detail-hero, .page-section");
+  const breadcrumb = page.querySelector(".site-breadcrumb")?.lastElementChild;
+
+  if (!movie) {
+    if (breadcrumb) breadcrumb.textContent = "Không tìm thấy phim";
+    pageSections.forEach((section) => {
+      section.hidden = true;
+    });
+    const container = document.createElement("div");
+    container.className = "container";
+    const emptyState = document.createElement("div");
+    emptyState.className = "empty-state";
+    const icon = document.createElement("i");
+    icon.className = "bi bi-film";
+    icon.setAttribute("aria-hidden", "true");
+    const heading = document.createElement("h1");
+    heading.textContent = "Không tìm thấy phim";
+    const message = document.createElement("p");
+    message.textContent = "Phim bạn muốn xem không có trong danh sách hiện tại.";
+    const homeLink = document.createElement("a");
+    homeLink.className = "btn btn-accent";
+    homeLink.href = "../index.html";
+    homeLink.textContent = "Về trang chủ";
+    emptyState.append(icon, heading, message, homeLink);
+    container.append(emptyState);
+    page.querySelector(".site-breadcrumb")?.after(container);
+    document.title = "Không tìm thấy phim | RoPhim";
+    const descriptionMeta = document.querySelector('meta[name="description"]');
+    if (descriptionMeta) descriptionMeta.content = "Không tìm thấy phim.";
+    return;
+  }
+
+  pageSections.forEach((section) => {
+    section.hidden = false;
+  });
+  document.title = `${movie.title} | RoPhim`;
+  const descriptionMeta = document.querySelector('meta[name="description"]');
+  if (descriptionMeta) descriptionMeta.content = `Thông tin phim ${movie.title}.`;
+
+  const poster = page.querySelector("[data-detail-poster]");
+  const detailHero = page.querySelector(".detail-hero");
+  const originalTitle = page.querySelector("[data-detail-original]");
+  const typeStatus = page.querySelector("[data-detail-pill]");
+  const summary = page.querySelector("[data-detail-description]");
+  const plotSummary = page.querySelector("[data-detail-summary]");
+  const favoriteButton = page.querySelector("[data-favorite]");
+  const watchLink = page.querySelector("[data-detail-watch]");
+  const meta = page.querySelector("[data-detail-meta]");
+  const episodeList = page.querySelector("[data-detail-episodes]");
+  const episodeSection = episodeList?.closest("section");
+  const infoList = page.querySelector("[data-detail-info]");
+  const castSection = page.querySelector("[data-detail-cast]");
+  const castList = castSection?.querySelector(".row");
+  const relatedSection = page.querySelector("[data-detail-related]");
+  const relatedList = relatedSection?.querySelector(".row");
+
+  if (breadcrumb) breadcrumb.textContent = movie.title;
+  if (poster) {
+    poster.src = `${assetPath()}${movie.image}`;
+    poster.alt = `Poster ${movie.title}`;
+  }
+  if (detailHero) {
+    detailHero.setAttribute("aria-label", `Thông tin phim ${movie.title}`);
+  }
+  if (title) title.textContent = movie.title;
+  if (originalTitle) originalTitle.textContent = movie.originalTitle;
+  if (typeStatus) {
+    const typeLabel = movie.type === "series" ? "Phim bộ" : "Phim lẻ";
+    typeStatus.textContent = `${typeLabel} · ${movie.status}`;
+  }
+  if (summary) summary.textContent = movie.summary;
+  if (plotSummary) {
+    plotSummary.textContent = movie.summary;
+    const plotParagraphs = plotSummary.closest("section")?.querySelectorAll("p");
+    if (plotParagraphs?.[1]) plotParagraphs[1].hidden = true;
+  }
+  if (watchLink) {
+    watchLink.href = watchUrl(movie.id);
+    const label = movie.type === "series" ? "Xem tập 1" : "Xem phim";
+    watchLink.replaceChildren(
+      Object.assign(document.createElement("i"), {
+        className: "bi bi-play-fill",
+      }),
+      document.createTextNode(` ${label}`),
+    );
+  }
+  if (favoriteButton) {
+    favoriteButton.dataset.favorite = movie.id;
+    setFavoriteButton(favoriteButton, isFavorite(movie.id));
+  }
+
+  if (meta) {
+    meta.replaceChildren();
+    const score = document.createElement("span");
+    score.className = "pill";
+    const star = document.createElement("i");
+    star.className = "bi bi-star-fill text-accent";
+    star.setAttribute("aria-hidden", "true");
+    score.append(star, document.createTextNode(` ${movie.score} IMDb`));
+    meta.append(score);
+    const metaValues = [movie.year];
+    if (movie.type === "series" && movie.episodes > 0) {
+      metaValues.push(`${movie.episodes} tập`);
+    }
+    metaValues.forEach((value) => {
+      const badge = document.createElement("span");
+      badge.className = "pill";
+      badge.textContent = value;
+      meta.append(badge);
+    });
+  }
+
+  const hasEpisodes = movie.type === "series" && movie.episodes > 0;
+  if (episodeSection) episodeSection.hidden = !hasEpisodes;
+  if (episodeList) {
+    episodeList.replaceChildren();
+    if (hasEpisodes) {
+      for (let episode = 1; episode <= movie.episodes; episode += 1) {
+        const link = document.createElement("a");
+        link.className = episode === 1 ? "active" : "";
+        link.href = watchUrl(movie.id, episode);
+        link.textContent = `Tập ${episode}`;
+        episodeList.append(link);
+      }
+    }
+  }
+
+  const cast = Array.isArray(movie.cast) ? movie.cast : [];
+  const infoRows = new Map(
+    [...(infoList?.querySelectorAll("dt") || [])].map((label) => [
+      label.textContent.trim(),
+      { label, value: label.nextElementSibling },
+    ]),
+  );
+  const setInfo = (label, value) => {
+    const row = infoRows.get(label);
+    if (!row?.value) return;
+    const valueText = Array.isArray(value) ? value.join(", ") : value || "";
+    const text = valueText || "Đang cập nhật";
+    row.label.hidden = false;
+    row.value.hidden = false;
+    row.value.textContent = text;
+  };
+  setInfo("Trạng thái", movie.statusText);
+  setInfo("Thời lượng", movie.duration);
+  setInfo("Quốc gia", categoryLabels[movie.country]);
+  setInfo(
+    "Thể loại",
+    (movie.genres || []).map((genre) => categoryLabels[genre] || genre),
+  );
+  setInfo("Đạo diễn", movie.director);
+  setInfo(
+    "Diễn viên",
+    cast.map((person) => person.name).filter(Boolean),
+  );
+  if (castSection) castSection.hidden = cast.length === 0;
+  if (castList) {
+    castList.replaceChildren();
+    cast.forEach((person) => {
+      const column = document.createElement("div");
+      column.className = "col";
+      const card = document.createElement("a");
+      card.className = "cast-card";
+      card.href = "actors.html";
+      const nameAndRole = document.createElement("span");
+      const name = document.createElement("strong");
+      name.textContent = person.name;
+      nameAndRole.append(name);
+      const role = document.createElement("small");
+      role.textContent = person.role || "Đang cập nhật";
+      nameAndRole.append(role);
+
+      const image = document.createElement("img");
+      image.alt = "";
+      image.loading = "lazy";
+      if (person.image) {
+        image.src = person.image.startsWith("assets/")
+          ? `../${person.image}`
+          : `../assets/images/${person.image}`;
+      } else {
+        image.hidden = true;
+        card.style.gridTemplateColumns = "minmax(0, 1fr)";
+      }
+      card.append(image, nameAndRole);
+      column.append(card);
+      castList.append(column);
+    });
+  }
+
+  if (relatedList) {
+    relatedList.replaceChildren();
+    const genreSet = new Set(movie.genres || []);
+    const otherMovies = MOVIES.filter(
+      (relatedMovie) => relatedMovie.id !== movie.id,
+    );
+    const sameGenreMovies = otherMovies.filter((relatedMovie) =>
+      relatedMovie.genres?.some((genre) => genreSet.has(genre)),
+    );
+    const recommendations = [
+      ...sameGenreMovies,
+      ...otherMovies.filter((relatedMovie) => !sameGenreMovies.includes(relatedMovie)),
+    ].slice(0, 6);
+    recommendations.forEach((relatedMovie) => {
+      const column = document.createElement("div");
+      column.className = "col";
+      const card = document.createElement("a");
+      card.className = "movie-card";
+      card.href = moviePageUrl(relatedMovie.id);
+      const posterFrame = document.createElement("div");
+      posterFrame.className = "movie-card__poster";
+      const image = document.createElement("img");
+      image.src = `${assetPath()}${relatedMovie.image}`;
+      image.alt = relatedMovie.title;
+      const status = document.createElement("span");
+      status.className = "movie-card__status";
+      status.textContent = relatedMovie.episodes
+        ? `Tập ${relatedMovie.episodes}`
+        : relatedMovie.status;
+      posterFrame.append(image, status);
+      const info = document.createElement("div");
+      info.className = "movie-card__info";
+      const relatedTitle = document.createElement("h3");
+      relatedTitle.className = "movie-card__title";
+      relatedTitle.textContent = relatedMovie.title;
+      const subtitle = document.createElement("span");
+      subtitle.className = "movie-card__sub";
+      subtitle.textContent = `${relatedMovie.originalTitle} · ${relatedMovie.year}`;
+      info.append(relatedTitle, subtitle);
+      card.append(posterFrame, info);
+      column.append(card);
+      relatedList.append(column);
+    });
+  }
+}
+
+function initWatchPage() {
+  const watchContent = document.querySelector("[data-watch-content]");
+  const emptyState = document.querySelector("[data-watch-empty]");
+  const episodeList = document.querySelector(".episode-list");
+  const playerShell = document.querySelector(".player-shell");
   const watchTitle = document.querySelector("[data-watch-title]");
   const notice = document.querySelector("[data-watch-notice]");
   const breadcrumb = document.querySelector("[data-watch-breadcrumb]");
+  const originalTitle = document.querySelector("[data-watch-original-title]");
+  const movieLinks = document.querySelectorAll("[data-watch-movie-link]");
+  const favoriteButton = document.querySelector(".watch-info [data-favorite]");
   const nextEpisodeLink = document.querySelector("[data-next-episode]");
   const nextEpisodeNote = document.querySelector("[data-next-episode-note]");
 
-  if (episodeButtons.length === 0 || !watchTitle || !notice) return;
+  if (!watchContent || !emptyState || !episodeList || !playerShell || !watchTitle || !notice) return;
 
+  const params = getWatchParams();
+  if (!params) {
+    watchContent.hidden = true;
+    emptyState.hidden = false;
+    return;
+  }
+  const movie = getMovie(params.id);
+
+  watchContent.hidden = false;
+  emptyState.hidden = true;
+  document.title = `${movie.title} | RoPhim`;
+  playerShell.setAttribute("aria-label", `Trình phát ${movie.title}`);
+  if (originalTitle) {
+    originalTitle.textContent = `${movie.originalTitle} · Phụ đề Việt`;
+  }
+  movieLinks.forEach((link) => {
+    link.href = moviePageUrl(movie.id);
+  });
+  const breadcrumbMovieLink = document.querySelector(
+    ".site-breadcrumb [data-watch-movie-link]",
+  );
+  if (breadcrumbMovieLink) breadcrumbMovieLink.textContent = movie.title;
+  if (favoriteButton) {
+    favoriteButton.dataset.favorite = movie.id;
+    setFavoriteButton(favoriteButton, isFavorite(movie.id));
+  }
+
+  episodeList.replaceChildren();
+  for (let episode = 1; episode <= movie.episodes; episode += 1) {
+    const link = document.createElement("a");
+    link.href = watchUrl(movie.id, episode);
+    link.dataset.episode = String(episode);
+    link.textContent = String(episode);
+    episodeList.append(link);
+  }
+
+  const episodeButtons = [...episodeList.querySelectorAll("[data-episode]")];
   const selectEpisode = (episode, updateUrl = true) => {
     episodeButtons.forEach((item) => {
-      item.classList.toggle("active", item.dataset.episode === episode);
+      item.classList.toggle("active", item.dataset.episode === String(episode));
     });
-    watchTitle.textContent = `Tiếng yêu này anh dịch được không? · Tập ${episode}`;
+    watchTitle.textContent = `${movie.title} · Tập ${episode}`;
     notice.textContent = `Đang phát Tập ${episode}.`;
     if (breadcrumb) breadcrumb.textContent = `Tập ${episode}`;
+    document.title = `${movie.title} · Tập ${episode} | RoPhim`;
 
     const nextEpisode = Number(episode) + 1;
     if (nextEpisodeLink && nextEpisodeNote) {
-      const hasNextEpisode = nextEpisode <= episodeButtons.length;
+      const hasNextEpisode = nextEpisode <= movie.episodes;
       nextEpisodeLink.hidden = !hasNextEpisode;
       nextEpisodeNote.textContent = hasNextEpisode
         ? "Tiếp tục hành trình với tập tiếp theo của bộ phim."
         : "Bạn đã xem đến tập cuối của bộ phim.";
       if (hasNextEpisode) {
-        nextEpisodeLink.href = `?tap=${nextEpisode}`;
+        nextEpisodeLink.href = watchUrl(movie.id, nextEpisode);
         nextEpisodeLink.innerHTML = `Xem Tập ${nextEpisode} <i class="bi bi-arrow-right"></i>`;
       }
     }
-    if (updateUrl) window.history.replaceState({}, "", `?tap=${episode}`);
+    if (updateUrl) {
+      window.history.replaceState(
+        {},
+        "",
+        `?id=${encodeURIComponent(movie.id)}&tap=${episode}`,
+      );
+    }
+    renderPlayer(pickSource(movie, Number(episode)), movie, Number(episode));
   };
 
   episodeButtons.forEach((button) => {
@@ -427,10 +872,8 @@ function initEpisodePicker() {
     });
   });
 
-  const episodeFromUrl = new URLSearchParams(window.location.search).get("tap");
-  if (episodeFromUrl && [...episodeButtons].some((item) => item.dataset.episode === episodeFromUrl)) {
-    selectEpisode(episodeFromUrl, false);
-  }
+  const episode = params.tap <= movie.episodes ? params.tap : 1;
+  selectEpisode(episode, params.tap !== episode);
 }
 
 function initCommentCarousel() {
@@ -544,11 +987,12 @@ document.addEventListener("DOMContentLoaded", () => {
   placeCommunitySection();
   initHeroSlider();
   initFavorites();
+  initMovieDetailPage();
+  initWatchPage();
   renderFavoritesPage();
   initSearch();
   initCatalogFilters();
   initActorSearch();
-  initEpisodePicker();
   initCommentCarousel();
   initNavigationMenus();
   initSchedule();

@@ -38,4 +38,5 @@ assets/css/         CSS giao diện và responsive
 assets/images/      Poster, hình nền phim
 assets/logo/        Logo
 assets/js/app.js    Các tương tác phía trình duyệt
+assets/js/data.js   Dữ liệu phim và lịch chiếu
 ```

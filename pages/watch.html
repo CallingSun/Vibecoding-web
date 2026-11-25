@@ -20,9 +20,10 @@
     <header class="site-header">
       <div class="container">
         <div class="header-row">
-          <a class="brand" href="../index.html" aria-label="RoPhim - Trang chủ"><img src=
-          "../assets/logo/hvnh2.png" alt="BAV Học viện Ngân hàng"></a>
+          <a class="brand" href="../index.html" aria-label="Học viện Ngân hàng - Trang chủ"><img src=
+          "../assets/logo/hvnh1.png" alt="Học viện Ngân hàng"></a>
           <nav class="desktop-nav" aria-label="Điều hướng chính">
+            <a href="../index.html">Trang chủ</a>
             <a href="category.html">Chủ đề</a>
             <details class="nav-dropdown nav-dropdown--genres">
               <summary>Thể loại <i class="bi bi-caret-down-fill" aria-hidden="true"></i></summary>
@@ -73,33 +74,30 @@
       </div>
     </header>
     <main id="main-content" class="watch-page">
-      <div class="container">
+      <div class="container" data-watch-content="">
         <nav class="site-breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Trang chủ</a><i class="bi bi-chevron-right"></i><a href=
-          "movie-detail.html">Tiếng yêu này anh dịch được không?</a><i class="bi bi-chevron-right"></i><span data-watch-breadcrumb="">Tập 1</span>
+          <a href="../index.html">Trang chủ</a><i class="bi bi-chevron-right"></i><a data-watch-movie-link="" href="movie-detail.html?id=can-this-love-be-translated">Tiếng yêu này anh dịch được không?</a><i class="bi bi-chevron-right"></i><span data-watch-breadcrumb="">Tập 1</span>
         </nav>
         <section class="player-shell" aria-label="Trình phát Tiếng yêu này anh dịch được không?">
           <div class="video-frame">
             <div class="video-local-preview" role="group" aria-label="Khung xem trước phim">
               <div class="video-local-preview__content">
-                <span class="pill pill--accent"><i class="bi bi-film"></i> RoPhim · Bản xem trước</span>
+                <span class="pill pill--accent">Tập 1</span>
                 <span class="video-local-preview__play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
-                <h2>Trình phát phim</h2>
-                <p>Nguồn video chưa được tích hợp trong phiên bản bài tập này.</p>
+                <h2>Tiếng yêu này anh dịch được không?</h2>
               </div>
             </div>
           </div>
         </section>
         <div class="watch-info">
           <div>
-            <h1 data-watch-title="">Tiếng yêu này anh dịch được không? · Tập 1</h1><span class=
-            "text-subtle">Can This Love Be Translated? · Phụ đề Việt</span>
+            <h1 data-watch-title="">Tiếng yêu này anh dịch được không? · Tập 1</h1><span
+            class="text-subtle" data-watch-original-title="">Can This Love Be Translated? · Phụ đề Việt</span>
             <p class="watch-notice" data-watch-notice="" aria-live="polite">Đang phát Tập 1.</p>
           </div>
           <div class="d-flex gap-2">
             <button class="btn btn-ghost" type="button" data-favorite="can-this-love-be-translated"><i class="bi bi-heart"></i>
-            <span class="d-none d-sm-inline">Yêu thích</span></button><a class="btn btn-ghost" href=
-            "movie-detail.html"><i class="bi bi-info-circle"></i><span class="d-none d-sm-inline">Thông
+            <span class="d-none d-sm-inline">Yêu thích</span></button><a class="btn btn-ghost" data-watch-movie-link="" href="movie-detail.html?id=can-this-love-be-translated"><i class="bi bi-info-circle"></i><span class="d-none d-sm-inline">Thông
             tin</span></a>
           </div>
         </div>
@@ -128,6 +126,14 @@
           </aside>
         </div>
       </div>
+      <div class="container">
+        <div class="empty-state" data-watch-empty="" hidden>
+          <i class="bi bi-film" aria-hidden="true"></i>
+          <h1>Không tìm thấy phim</h1>
+          <p>Phim bạn muốn xem không có trong danh sách hiện tại.</p>
+          <a class="btn btn-accent" href="../index.html"><i class="bi bi-house"></i> Về trang chủ</a>
+        </div>
+      </div>
     </main>
     <footer class="footer">
       <div class="container footer-main">
@@ -140,6 +146,9 @@
           <div class="col-6 col-lg-3">
             <h2 class="footer-title">Khám phá</h2>
             <ul class="footer-links">
+              <li>
+                <a href="../index.html">Trang chủ</a>
+              </li>
               <li>
                 <a href="category.html">Danh mục</a>
               </li>
@@ -172,6 +181,7 @@
       </div>
     </footer>
   </div>
+  <script defer src="../assets/js/data.js"></script>
   <script defer src="../assets/js/app.js"></script>
 </body>
 </html>
