@@ -1,0 +1,275 @@
+/* RoPhim · Bình luận công khai và chấm sao
+   Nạp SAU responsive.css. Chỉ dùng biến màu có sẵn trong base.css. */
+
+.comments-section {
+  margin-top: 2rem;
+}
+
+/* Thuộc tính hidden phải luôn thắng display của các quy tắc bên dưới */
+[data-ro-comments] [hidden],
+[data-ro-rating] [hidden],
+[data-ro-latest] [hidden] {
+  display: none !important;
+}
+
+/* ---------- Chấm sao ---------- */
+.rating-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.25rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+.rating-box__score {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.rating-box__avg {
+  color: var(--accent);
+  font-size: 2.1rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.rating-box__max,
+.rating-box__votes {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.rating-box__vote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+}
+.rating-box__label {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.rating-box__stars {
+  display: flex;
+  gap: 0.1rem;
+}
+.rating-box__star {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.rating-box__star.is-on {
+  color: var(--accent);
+}
+.rating-box__star:hover:not(:disabled) {
+  transform: scale(1.12);
+}
+.rating-box__star:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.rating-box__star:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.rating-box__hint {
+  flex-basis: 100%;
+  min-height: 1.25em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.rating-box__hint.is-error {
+  color: var(--danger);
+}
+
+/* Dòng điểm trung bình chỉ đọc (trang chi tiết) */
+[data-ro-rating-summary] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* ---------- Khối bình luận ---------- */
+.comment-box__title {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.comment-notice {
+  margin-bottom: 0.9rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.comment-notice.is-error {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  color: var(--accent-strong);
+}
+
+/* ---------- Form ---------- */
+.comment-form {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 1.4rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+.comment-form__field--name {
+  max-width: 340px;
+}
+.comment-form .form-label {
+  margin-bottom: 0.3rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.comment-form .form-control {
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface-2);
+  color: var(--text);
+}
+.comment-form .form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(var(--accent-rgb), 0.22);
+}
+.comment-form .form-control.is-invalid {
+  border-color: var(--danger);
+  background-image: none;
+}
+.comment-form .invalid-feedback {
+  color: var(--danger);
+}
+.comment-form textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+.comment-form__meta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.3rem;
+}
+.comment-form__counter {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.comment-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.comment-form__feedback {
+  flex: 1 1 14rem;
+  min-height: 1.25em;
+  margin: 0;
+  color: var(--success);
+  font-size: 0.84rem;
+}
+.comment-form__feedback.is-error {
+  color: var(--danger);
+}
+
+/* ---------- Danh sách ---------- */
+.review-card__time {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+.review-card__body {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.comment-status {
+  margin-top: 0.5rem;
+}
+.comment-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+.comment-empty p,
+.comment-empty-inline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.comment-empty-inline {
+  padding: 0.4rem 0.2rem;
+}
+.comment-more {
+  display: block;
+  margin: 1.1rem auto 0;
+}
+
+.comment-skeleton {
+  height: 6.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: comment-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes comment-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 575.98px) {
+  .rating-box {
+    padding: 0.9rem;
+  }
+  .rating-box__star {
+    width: 48px;
+    height: 48px;
+  }
+  .comment-form {
+    padding: 0.9rem;
+  }
+  .comment-form__field--name {
+    max-width: none;
+  }
+  .comment-form__submit {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comment-skeleton {
+    animation: none;
+  }
+  .rating-box__star {
+    transition: none;
+  }
+}

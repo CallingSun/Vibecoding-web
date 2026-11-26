@@ -13,6 +13,7 @@
   <link href="../assets/css/components.css" rel="stylesheet">
   <link href="../assets/css/pages.css" rel="stylesheet">
   <link href="../assets/css/responsive.css" rel="stylesheet">
+  <link href="../assets/css/comments.css" rel="stylesheet">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Đi tới nội dung chính</a>
@@ -125,6 +126,11 @@
             </div>
           </aside>
         </div>
+        <section class="comments-section" id="comments" aria-labelledby="comments-title">
+          <div class="section-heading"><div><h2 id="comments-title">Đánh giá và bình luận</h2><p>Chấm điểm phim và chia sẻ cảm nhận, mọi người đều xem được.</p></div></div>
+          <div data-ro-rating></div>
+          <div data-ro-comments="write"></div>
+        </section>
       </div>
       <div class="container">
         <div class="empty-state" data-watch-empty="" hidden>
@@ -182,6 +188,8 @@
     </footer>
   </div>
   <script defer src="../assets/js/data.js"></script>
+  <script defer src="../assets/js/config.js"></script>
+  <script defer src="../assets/js/comments.js"></script>
   <script defer src="../assets/js/app.js"></script>
 </body>
 </html>

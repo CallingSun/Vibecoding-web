@@ -14,6 +14,7 @@
   <link href="assets/css/components.css" rel="stylesheet">
   <link href="assets/css/pages.css" rel="stylesheet">
   <link href="assets/css/responsive.css" rel="stylesheet">
+  <link href="assets/css/comments.css" rel="stylesheet">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Đi tới nội dung chính</a>
@@ -222,12 +223,7 @@
               </section>
               <section class="community-list" aria-labelledby="latest-comments-title">
                 <h3 id="latest-comments-title"><i class="bi bi-lightning-charge-fill"></i> Bình luận mới</h3>
-                <div class="latest-comments">
-                  <a href="pages/movie-detail.html?id=serendipitys-embrace"><img src="assets/images/posters/korean-romance/serendipitys-embrace.webp" alt=""><span><strong>Yến Nhi</strong><em>Phim ấm áp quá, xem mà thấy dễ chịu.</em><small><i class="bi bi-play-fill"></i> Phải Chăng Là Định Mệnh?</small></span></a>
-                  <a href="pages/movie-detail.html?id=spooky-in-love"><img src="assets/images/posters/korean-romance/spooky-in-love.webp" alt=""><span><strong>Khánh Linh</strong><em>Đoạn này cuốn thật sự, hóng tập tiếp theo.</em><small><i class="bi bi-play-fill"></i> Chuyện tình ma quái</small></span></a>
-                  <a href="pages/movie-detail.html?id=my-bias-my-boss"><img src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt=""><span><strong>Thanh Tùng</strong><em>Cặp chính hợp nhau ghê, mê quá.</em><small><i class="bi bi-play-fill"></i> Sếp Chính Là Thần Tượng</small></span></a>
-                  <a href="pages/movie-detail.html?id=can-this-love-be-translated"><img src="assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt=""><span><strong>Mai Phương</strong><em>Đúng kiểu phim để thư giãn cuối tuần.</em><small><i class="bi bi-play-fill"></i> Tiếng yêu này anh dịch được không?</small></span></a>
-                </div>
+                <div class="latest-comments" data-ro-latest data-limit="4"></div>
               </section>
             </div>
           </div>
@@ -535,6 +531,8 @@
     </footer>
   </div>
   <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/comments.js"></script>
   <script defer src="assets/js/app.js"></script>
 </body>
 </html>
