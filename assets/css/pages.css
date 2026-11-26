@@ -293,7 +293,10 @@
   margin: 1rem 0;
 }
 .details-panel {
-  --card-padding: 1.2rem;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--surface);
 }
 .details-panel h2 {
   margin: 0 0 1rem;
@@ -469,10 +472,22 @@ a.video-local-preview__play:focus-visible {
 }
 
 .empty-state {
-  --empty-padding: 3rem 1.5rem;
-  --empty-border: rgba(255, 255, 255, 0.22);
-  --empty-radius: 0.85rem;
+  padding: 3rem 1.5rem;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 0.85rem;
   background: var(--surface);
+  text-align: center;
+}
+.empty-state > i {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 0.8rem;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+  font-size: 1.4rem;
 }
 .empty-state h1,
 .empty-state h2 {
@@ -490,8 +505,11 @@ a.video-local-preview__play:focus-visible {
 }
 
 .about-card {
-  --card-padding: 1.3rem;
   height: 100%;
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--surface);
 }
 .about-card--feature {
   position: relative;
@@ -959,12 +977,25 @@ a.video-local-preview__play:focus-visible {
   line-height: 1.4;
 }
 .actors-empty {
-  --empty-icon-size: 48px;
-  --empty-icon-font-size: 1.25rem;
+  padding: 3rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.9rem;
   color: var(--muted);
+  text-align: center;
 }
 .actors-empty[hidden] {
   display: none;
+}
+.actors-empty > i {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.8rem;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+  font-size: 1.25rem;
 }
 .actors-empty h2 {
   margin: 0 0 0.4rem;
@@ -977,12 +1008,14 @@ a.video-local-preview__play:focus-visible {
 }
 
 .cast-card {
-  --card-padding: 0.65rem;
-  --card-radius: 0.7rem;
   display: grid;
   grid-template-columns: 54px minmax(0, 1fr);
   align-items: center;
   gap: 0.72rem;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--surface);
   color: inherit;
 }
 .cast-card:hover {
@@ -1008,9 +1041,11 @@ a.video-local-preview__play:focus-visible {
   font-size: 0.75rem;
 }
 .review-card {
-  --card-padding: 1rem;
-  --card-radius: 0.75rem;
   height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
 }
 .review-card__head {
   display: flex;

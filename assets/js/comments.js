@@ -46,7 +46,23 @@
   /* ------------------------------------------------------------------ */
   /* Lưu trữ cục bộ (chỉ cho tên đã nhập, id trình duyệt, điểm của bạn)  */
   /* ------------------------------------------------------------------ */
-  const { storage: store, el, getMovie: lookupMovie, moviePageUrl: detailUrl, watchUrl, assetPath } = root.RoUtils;
+  const memory = {};
+  const store = {
+    get(key) {
+      try {
+        return root.localStorage.getItem(key);
+      } catch (_) {
+        return key in memory ? memory[key] : null;
+      }
+    },
+    set(key, value) {
+      try {
+        root.localStorage.setItem(key, value);
+      } catch (_) {
+        memory[key] = value;
+      }
+    },
+  };
 
   const getClientId = () => {
     let id = store.get(LS.client);
@@ -60,10 +76,14 @@
     return id;
   };
 
-  const getMyRatings = () => store.getJSON(
-    LS.ratings, {},
-    (value) => value !== null && typeof value === "object" && !Array.isArray(value),
-  );
+  const getMyRatings = () => {
+    try {
+      const data = JSON.parse(store.get(LS.ratings) || "{}");
+      return data && typeof data === "object" ? data : {};
+    } catch (_) {
+      return {};
+    }
+  };
   const getMyRating = (movieId) => {
     const n = Number(getMyRatings()[movieId]);
     return Number.isInteger(n) && n >= 1 && n <= 5 ? n : 0;
@@ -71,7 +91,7 @@
   const setMyRating = (movieId, stars) => {
     const all = getMyRatings();
     all[movieId] = stars;
-    store.setJSON(LS.ratings, all);
+    store.set(LS.ratings, JSON.stringify(all));
   };
 
   /* ------------------------------------------------------------------ */
@@ -217,10 +237,68 @@
     return new Date(t).toLocaleDateString("vi-VN");
   }
 
+  /** Tạo phần tử DOM an toàn: văn bản luôn đi qua textContent / text node. */
+  function el(tag, props, ...kids) {
+    const node = document.createElement(tag);
+    if (props) {
+      for (const [k, v] of Object.entries(props)) {
+        if (v == null || v === false) continue;
+        if (k === "class") node.className = v;
+        else if (k === "text") node.textContent = v;
+        else if (k === "dataset") Object.assign(node.dataset, v);
+        else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
+        else node.setAttribute(k, v === true ? "" : v);
+      }
+    }
+    for (const kid of kids.flat()) {
+      if (kid == null || kid === false) continue;
+      node.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    }
+    return node;
+  }
   const icon = (name) => el("i", { class: `bi ${name}`, "aria-hidden": "true" });
 
-  const watchHref = (id) => watchUrl(id, 1) + "#comments";
-  const posterUrl = (image) => assetPath() + image;
+  const inPages = () => /\/pages\//.test(String(root.location.pathname).replace(/\\/g, "/"));
+  const pageUrl = (file, params) =>
+    (inPages() ? "" : "pages/") +
+    file +
+    (params ? "?" + Object.entries(params).map(([k, v]) => `${k}=${enc(v)}`).join("&") : "");
+
+  const lookupMovie = (id) => {
+    try {
+      if (typeof getMovie === "function") return getMovie(id) || null;
+      if (typeof MOVIES !== "undefined" && Array.isArray(MOVIES)) return MOVIES.find((m) => m.id === id) || null;
+    } catch (_) {
+      /* bỏ qua */
+    }
+    return null;
+  };
+  const detailUrl = (id) => {
+    try {
+      if (typeof moviePageUrl === "function") return moviePageUrl(id);
+    } catch (_) {
+      /* bỏ qua */
+    }
+    return pageUrl("movie-detail.html", { id });
+  };
+  const watchHref = (id) => {
+    let url;
+    try {
+      if (typeof watchUrl === "function") url = watchUrl(id, 1);
+    } catch (_) {
+      /* bỏ qua */
+    }
+    return (url || pageUrl("watch.html", { id, tap: 1 })) + "#comments";
+  };
+  const posterUrl = (image) => {
+    let base;
+    try {
+      if (typeof assetPath === "function") base = assetPath();
+    } catch (_) {
+      /* bỏ qua */
+    }
+    return (base || (inPages() ? "../" : "") + "assets/images/posters/") + image;
+  };
 
   const currentMovieId = (node) => {
     const fromAttr = node.dataset && node.dataset.movieId;

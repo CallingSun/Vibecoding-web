@@ -1,44 +1,64 @@
-/* Shared surfaces. Existing semantic classes remain supported as variants. */
-.surface-card,
-.details-panel,
-.about-card,
-.cast-card,
-.review-card,
-.comment-notice {
-  --card-padding: 1rem;
-  --card-radius: 0.8rem;
-  padding: var(--card-padding, 1rem);
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius, 0.8rem);
+/* Scroll to top */
+.scroll-to-top {
+  position: fixed;
+  right: calc(1.25rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  border-radius: 999px;
   background: var(--surface);
+  color: var(--accent-strong);
+  box-shadow: var(--shadow);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
 }
 
-.empty-panel,
-.empty-state,
-.actors-empty,
-.comment-empty {
-  --empty-padding: 3rem 1rem;
-  --empty-border: var(--line);
-  --empty-radius: 0.9rem;
-  --empty-icon-size: 52px;
-  --empty-icon-font-size: 1.4rem;
-  padding: var(--empty-padding, 3rem 1rem);
-  border: 1px dashed var(--empty-border, var(--line));
-  border-radius: var(--empty-radius, 0.9rem);
-  text-align: center;
+.scroll-to-top[hidden] {
+  display: none;
 }
 
-.empty-state > i,
-.actors-empty > i {
-  display: grid;
-  place-items: center;
-  width: var(--empty-icon-size, 52px);
-  height: var(--empty-icon-size, 52px);
-  margin: 0 auto 0.8rem;
-  border-radius: 50%;
-  background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
-  font-size: var(--empty-icon-font-size, 1.4rem);
+@media (hover: hover) {
+  .scroll-to-top:hover {
+    background: var(--surface-2);
+    transform: translateY(-3px);
+  }
+}
+
+.scroll-to-top:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}
+
+@media (max-width: 575.98px) {
+  .scroll-to-top {
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.65rem 0.9rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-to-top {
+    transition: none;
+  }
+}
+
+@media print {
+  .scroll-to-top {
+    display: none;
+  }
 }
 
 .site-header {

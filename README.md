@@ -37,18 +37,6 @@ pages/              Các trang danh mục, tìm kiếm, chi tiết, xem phim, y�
 assets/css/         CSS giao diện và responsive
 assets/images/      Poster, hình nền phim
 assets/logo/        Logo
-assets/js/utils.js  Helper URL, storage, DOM và lọc danh sách dùng chung
-assets/js/app.js    Các tương tác phía trình duyệt và renderer thẻ phim
+assets/js/app.js    Các tương tác phía trình duyệt
 assets/js/data.js   Dữ liệu phim và lịch chiếu
-```
-
-## Quy ước tái sử dụng và kiểm thử
-
-Đọc `REUSE.md` trước khi thêm CSS hoặc hàm mới: tài liệu liệt kê component/helper hiện có,
-cách tạo biến thể, thứ tự nạp script và các trường hợp cố ý giữ riêng.
-
-Chạy kiểm thử helper và tích hợp HTML bằng Node.js (không cần cài thư viện):
-
-```bash
-node --test tests/shared.test.cjs
 ```

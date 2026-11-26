@@ -13,8 +13,9 @@
   <link href="../assets/css/components.css" rel="stylesheet">
   <link href="../assets/css/pages.css" rel="stylesheet">
   <link href="../assets/css/responsive.css" rel="stylesheet">
-  <link href="../assets/css/scroll-to-top.css" rel="stylesheet">
-  <script defer src="../assets/js/scroll-to-top.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&amp;icon_names=person&amp;display=block" rel="stylesheet">
+  <link href="../assets/css/auth.css" rel="stylesheet">
+  <script defer src="../assets/js/auth.js"></script>
 </head>
 <body>
   <div class="site-shell">
@@ -47,6 +48,11 @@
             <a href="schedule.html">Lịch chiếu</a>
           </nav>
           <div class="header-actions">
+            <a class="account-link" data-account-login href="login.html" aria-label="Đăng nhập"><span class="material-symbols-outlined" aria-hidden="true">person</span></a>
+            <details class="account-menu" data-account-menu hidden>
+              <summary aria-label="Tài khoản user"><span class="material-symbols-outlined" aria-hidden="true">person</span><span class="account-name">user</span></summary>
+              <div class="account-menu__panel"><a href="favorites.html">Danh sách yêu thích</a><button type="button" data-account-logout>Đăng xuất</button></div>
+            </details>
             <form class="header-search" action="search.html" method="get" role="search">
               <input type="search" name="q" aria-label="Tìm kiếm phim" placeholder="Tìm phim, diễn viên">
               <button type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
@@ -234,7 +240,6 @@
     </footer>
   </div>
   <script defer src="../assets/js/data.js"></script>
-  <script defer src="../assets/js/utils.js"></script>
   <script defer src="../assets/js/app.js"></script>
   <button class="scroll-to-top" type="button" data-scroll-to-top hidden>
     <span>Quay lại đầu trang</span>
