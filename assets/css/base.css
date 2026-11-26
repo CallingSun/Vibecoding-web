@@ -71,22 +71,6 @@ select {
   font: inherit;
 }
 
-.skip-link {
-  position: fixed;
-  z-index: 9999;
-  left: 1rem;
-  top: -4rem;
-  background: var(--accent);
-  color: var(--accent-ink);
-  padding: 0.65rem 0.9rem;
-  border-radius: 0.45rem;
-  font-weight: 800;
-}
-
-.skip-link:focus {
-  top: 1rem;
-}
-
 .site-shell {
   overflow: clip;
 }
