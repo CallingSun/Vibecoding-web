@@ -13,10 +13,6 @@
     };
 
     button.addEventListener("click", () => {
-      // Move keyboard focus back to the beginning before the button is hidden.
-      const skipLink = document.querySelector(".skip-link");
-      if (skipLink) skipLink.focus({ preventScroll: true });
-
       window.scrollTo({
         top: 0,
         behavior: reducedMotion.matches ? "instant" : "smooth",
