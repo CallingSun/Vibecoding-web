@@ -241,7 +241,9 @@ const escapeHtml = (text) =>
 
 const getSavedMovies = () => {
   try {
-    return JSON.parse(localStorage.getItem("rophim-favorites")) || [];
+    const key = window.RoAuth ? window.RoAuth.favoritesKey() : "rophim-favorites";
+    const saved = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(saved) ? saved.filter((id) => typeof id === "string") : [];
   } catch {
     return [];
   }
@@ -249,7 +251,8 @@ const getSavedMovies = () => {
 
 const saveMovies = (movieIds) => {
   try {
-    localStorage.setItem("rophim-favorites", JSON.stringify(movieIds));
+    const key = window.RoAuth ? window.RoAuth.favoritesKey() : "rophim-favorites";
+    localStorage.setItem(key, JSON.stringify(movieIds));
   } catch {
     // The interface still remains usable if browser storage is unavailable.
   }
