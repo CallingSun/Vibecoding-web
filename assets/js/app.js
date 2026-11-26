@@ -27,12 +27,7 @@ const categoryLabels = {
   vietnam: "Việt Nam",
 };
 
-const assetPath = () =>
-  window.location.pathname.includes("/pages/")
-    ? "../assets/images/posters/"
-    : "assets/images/posters/";
-
-const getMovie = (id) => MOVIES.find((movie) => movie.id === id);
+const { assetPath, getMovie, moviePageUrl, watchUrl, escapeHtml, storage, filterElements, el } = window.RoUtils;
 
 const getEpisodeSource = (id, episode = 1) => {
   const sources = getMovie(id)?.sources || [];
@@ -220,40 +215,12 @@ const renderPlayer = (source, movie, episode) => {
   showPreview("Tập này sắp cập nhật", true);
 };
 
-const moviePageUrl = (id) => {
-  const prefix = window.location.pathname.includes("/pages/") ? "" : "pages/";
-  return `${prefix}movie-detail.html?id=${encodeURIComponent(id)}`;
-};
+const getSavedMovies = () => storage.getJSON(
+  "rophim-favorites", [],
+  (value) => Array.isArray(value) && value.every((id) => typeof id === "string"),
+);
 
-const watchUrl = (id, ep = 1) => {
-  const prefix = window.location.pathname.includes("/pages/") ? "" : "pages/";
-  return `${prefix}watch.html?id=${encodeURIComponent(id)}&tap=${encodeURIComponent(ep)}`;
-};
-
-const escapeHtml = (text) =>
-  String(text).replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;",
-  })[character]);
-
-const getSavedMovies = () => {
-  try {
-    return JSON.parse(localStorage.getItem("rophim-favorites")) || [];
-  } catch {
-    return [];
-  }
-};
-
-const saveMovies = (movieIds) => {
-  try {
-    localStorage.setItem("rophim-favorites", JSON.stringify(movieIds));
-  } catch {
-    // The interface still remains usable if browser storage is unavailable.
-  }
-};
+const saveMovies = (movieIds) => storage.setJSON("rophim-favorites", movieIds);
 
 const isFavorite = (movieId) => getSavedMovies().includes(movieId);
 
@@ -288,29 +255,13 @@ function renderFavoritesPage() {
 
   if (!grid || !emptyState) return;
 
-  const savedMovies = MOVIES.filter((movie) => isFavorite(movie.id));
+  const savedIds = new Set(getSavedMovies());
+  const savedMovies = MOVIES.filter((movie) => savedIds.has(movie.id));
   grid.innerHTML = "";
   emptyState.hidden = savedMovies.length > 0;
 
   savedMovies.forEach((movie) => {
-    const card = document.createElement("div");
-    card.className = "col";
-    card.innerHTML = `
-      <article class="movie-card">
-        <a href="${moviePageUrl(movie.id)}" class="movie-card__poster">
-          <img src="${assetPath()}${movie.image}" alt="${movie.title}">
-          <span class="movie-card__status">${movie.status}</span>
-          <span class="movie-card__quality">HD</span>
-        </a>
-        <div class="movie-card__info">
-          <h3 class="movie-card__title">${movie.title}</h3>
-          <span class="movie-card__sub">${movie.originalTitle} · ${movie.year}</span>
-          <button class="movie-card__remove" type="button" data-remove-favorite="${movie.id}">
-            <i class="bi bi-x-lg"></i> Bỏ lưu
-          </button>
-        </div>
-      </article>`;
-    grid.append(card);
+    grid.append(el("div", { class: "col" }, createMovieCard(movie, { removable: true, quality: "HD" })));
   });
 
   grid.querySelectorAll("[data-remove-favorite]").forEach((button) => {
@@ -327,6 +278,26 @@ function renderFavoritesPage() {
       renderFavoritesPage();
     });
   });
+}
+
+function createMovieCard(movie, { removable = false, quality = "", status = movie.status } = {}) {
+  const url = moviePageUrl(movie.id);
+  const poster = el(removable ? "a" : "div", {
+    class: "movie-card__poster", href: removable ? url : null,
+  },
+  el("img", { src: assetPath() + movie.image, alt: movie.title }),
+  el("span", { class: "movie-card__status", text: status }),
+  quality ? el("span", { class: "movie-card__quality", text: quality }) : null);
+  const info = el("div", { class: "movie-card__info" },
+    el("h3", { class: "movie-card__title", text: movie.title }),
+    el("span", { class: "movie-card__sub", text: `${movie.originalTitle} · ${movie.year}` }),
+    removable ? el("button", {
+      class: "movie-card__remove", type: "button", dataset: { removeFavorite: movie.id },
+    }, el("i", { class: "bi bi-x-lg", "aria-hidden": "true" }), " Bỏ lưu") : null,
+  );
+  return el(removable ? "article" : "a", {
+    class: "movie-card", href: removable ? null : url,
+  }, poster, info);
 }
 
 function initHeroSlider() {
@@ -404,15 +375,9 @@ function initSearch() {
 
   const filterResults = (query) => {
     const normalizedQuery = query.trim().toLocaleLowerCase("vi");
-    let visibleCards = 0;
-
-    cards.forEach((card) => {
-      const matches = card.dataset.searchCard
+    const visibleCards = filterElements(cards, (card) => card.dataset.searchCard
         .toLocaleLowerCase("vi")
-        .includes(normalizedQuery);
-      card.hidden = !matches;
-      if (matches) visibleCards += 1;
-    });
+        .includes(normalizedQuery));
 
     if (normalizedQuery) {
       if (heading) heading.textContent = "Kết quả tìm kiếm";
@@ -461,16 +426,12 @@ function initCatalogFilters() {
     );
     currentCategory = category;
 
-    let visibleCards = 0;
     filterLinks.forEach((filterLink) => {
       filterLink.classList.toggle("active", filterLink === selectedFilter);
     });
 
-    cards.forEach((card) => {
-      const matches = category === "all" || card.dataset.catalogCard.includes(category);
-      card.hidden = !matches;
-      if (matches) visibleCards += 1;
-    });
+    const visibleCards = filterElements(cards,
+      (card) => category === "all" || card.dataset.catalogCard.includes(category));
 
     count.textContent = `Hiển thị ${visibleCards} tựa phim`;
     if (emptyState) emptyState.hidden = visibleCards > 0;
@@ -525,13 +486,11 @@ function initActorSearch() {
 
   const filterActors = () => {
     const query = normalizeText(searchInput.value.trim());
-    let visibleCards = 0;
-
-    cards.forEach((card) => {
-      const matches = normalizeText(card.textContent).includes(query);
-      card.parentElement.hidden = !matches;
-      if (matches) visibleCards += 1;
-    });
+    const visibleCards = filterElements(
+      cards,
+      (card) => normalizeText(card.textContent).includes(query),
+      (card) => card.parentElement,
+    );
 
     count.textContent = `${visibleCards} gợi ý`;
     emptyState.hidden = visibleCards > 0;
@@ -749,34 +708,9 @@ function initMovieDetailPage() {
       ...otherMovies.filter((relatedMovie) => !sameGenreMovies.includes(relatedMovie)),
     ].slice(0, 6);
     recommendations.forEach((relatedMovie) => {
-      const column = document.createElement("div");
-      column.className = "col";
-      const card = document.createElement("a");
-      card.className = "movie-card";
-      card.href = moviePageUrl(relatedMovie.id);
-      const posterFrame = document.createElement("div");
-      posterFrame.className = "movie-card__poster";
-      const image = document.createElement("img");
-      image.src = `${assetPath()}${relatedMovie.image}`;
-      image.alt = relatedMovie.title;
-      const status = document.createElement("span");
-      status.className = "movie-card__status";
-      status.textContent = relatedMovie.episodes
-        ? `Tập ${relatedMovie.episodes}`
-        : relatedMovie.status;
-      posterFrame.append(image, status);
-      const info = document.createElement("div");
-      info.className = "movie-card__info";
-      const relatedTitle = document.createElement("h3");
-      relatedTitle.className = "movie-card__title";
-      relatedTitle.textContent = relatedMovie.title;
-      const subtitle = document.createElement("span");
-      subtitle.className = "movie-card__sub";
-      subtitle.textContent = `${relatedMovie.originalTitle} · ${relatedMovie.year}`;
-      info.append(relatedTitle, subtitle);
-      card.append(posterFrame, info);
-      column.append(card);
-      relatedList.append(column);
+      relatedList.append(el("div", { class: "col" }, createMovieCard(relatedMovie, {
+        status: relatedMovie.episodes ? `Tập ${relatedMovie.episodes}` : relatedMovie.status,
+      })));
     });
   }
 }
