@@ -13,20 +13,16 @@
   <link href="../assets/css/components.css" rel="stylesheet">
   <link href="../assets/css/pages.css" rel="stylesheet">
   <link href="../assets/css/responsive.css" rel="stylesheet">
-  <link href="../assets/css/comments.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&amp;icon_names=person&amp;display=block" rel="stylesheet">
-  <link href="../assets/css/auth.css" rel="stylesheet">
-  <script defer src="../assets/js/auth.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Đi tới nội dung chính</a>
   <div class="site-shell">
     <header class="site-header">
       <div class="container">
         <div class="header-row">
-          <a class="brand" href="../index.html" aria-label="Học viện Ngân hàng - Trang chủ"><img src=
-          "../assets/logo/hvnh1.png" alt="Học viện Ngân hàng"></a>
+          <a class="brand" href="../index.html" aria-label="RoPhim - Trang chủ"><img src=
+          "../assets/logo/hvnh2.png" alt="BAV Học viện Ngân hàng"></a>
           <nav class="desktop-nav" aria-label="Điều hướng chính">
-            <a href="../index.html">Trang chủ</a>
             <a href="category.html">Chủ đề</a>
             <details class="nav-dropdown nav-dropdown--genres">
               <summary>Thể loại <i class="bi bi-caret-down-fill" aria-hidden="true"></i></summary>
@@ -49,11 +45,6 @@
             <a href="schedule.html">Lịch chiếu</a>
           </nav>
           <div class="header-actions">
-            <a class="account-link" data-account-login href="login.html" aria-label="Đăng nhập"><span class="material-symbols-outlined" aria-hidden="true">person</span></a>
-            <details class="account-menu" data-account-menu hidden>
-              <summary aria-label="Tài khoản user"><span class="material-symbols-outlined" aria-hidden="true">person</span><span class="account-name">user</span></summary>
-              <div class="account-menu__panel"><a href="favorites.html">Danh sách yêu thích</a><button type="button" data-account-logout>Đăng xuất</button></div>
-            </details>
             <form class="header-search" action="search.html" method="get" role="search">
               <input type="search" name="q" aria-label="Tìm kiếm phim" placeholder="Tìm phim, diễn viên">
               <button type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
@@ -61,6 +52,9 @@
             <a class="search-link header-search-mobile" href="search.html" aria-label="Tìm kiếm"><i class=
             "bi bi-search"></i></a><a class="header-saved" href="favorites.html"><i class=
             "bi bi-heart"></i> Danh sách</a>
+            <a class="btn btn-accent header-login" href="login.html" aria-label="Đăng nhập">
+              <i class="bi bi-person" aria-hidden="true"></i><span>Đăng nhập</span>
+            </a>
           </div>
           <details class="mobile-menu">
             <summary aria-label="Mở menu">
@@ -82,30 +76,26 @@
       </div>
     </header>
     <main id="main-content" class="watch-page">
-      <div class="container" data-watch-content="">
+      <div class="container">
         <nav class="site-breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Trang chủ</a><i class="bi bi-chevron-right"></i><a data-watch-movie-link="" href="movie-detail.html?id=can-this-love-be-translated">Tiếng yêu này anh dịch được không?</a><i class="bi bi-chevron-right"></i><span data-watch-breadcrumb="">Tập 1</span>
+          <a href="../index.html">Trang chủ</a><i class="bi bi-chevron-right"></i><a href=
+          "movie-detail.html?phim=can-this-love-be-translated" data-watch-detail>Tiếng yêu này anh dịch được không?</a><i class="bi bi-chevron-right"></i><span data-watch-breadcrumb="">Tập 1</span>
         </nav>
         <section class="player-shell" aria-label="Trình phát Tiếng yêu này anh dịch được không?">
           <div class="video-frame">
-            <div class="video-local-preview" role="group" aria-label="Khung xem trước phim">
-              <div class="video-local-preview__content">
-                <span class="pill pill--accent">Tập 1</span>
-                <span class="video-local-preview__play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
-                <h2>Tiếng yêu này anh dịch được không?</h2>
-              </div>
-            </div>
+            <iframe width="1192" height="670" src="https://www.youtube.com/embed/fdFRy9zBdMo?list=RDfdFRy9zBdMo" title="Kẻ Say Tình 2 - Quốc Thiên | Live Performance" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
         </section>
         <div class="watch-info">
           <div>
-            <h1 data-watch-title="">Tiếng yêu này anh dịch được không? · Tập 1</h1><span
-            class="text-subtle" data-watch-original-title="">Can This Love Be Translated? · Phụ đề Việt</span>
+            <h1 data-watch-title="">Tiếng yêu này anh dịch được không? · Tập 1</h1><span class=
+            "text-subtle" data-watch-original>Can This Love Be Translated? · Phụ đề Việt</span>
             <p class="watch-notice" data-watch-notice="" aria-live="polite">Đang phát Tập 1.</p>
           </div>
           <div class="d-flex gap-2">
             <button class="btn btn-ghost" type="button" data-favorite="can-this-love-be-translated"><i class="bi bi-heart"></i>
-            <span class="d-none d-sm-inline">Yêu thích</span></button><a class="btn btn-ghost" data-watch-movie-link="" href="movie-detail.html?id=can-this-love-be-translated"><i class="bi bi-info-circle"></i><span class="d-none d-sm-inline">Thông
+            <span class="d-none d-sm-inline">Yêu thích</span></button><a class="btn btn-ghost" href=
+            "movie-detail.html?phim=can-this-love-be-translated" data-watch-info-link><i class="bi bi-info-circle"></i><span class="d-none d-sm-inline">Thông
             tin</span></a>
           </div>
         </div>
@@ -133,19 +123,33 @@
             </div>
           </aside>
         </div>
-        <section class="comments-section" id="comments" aria-labelledby="comments-title">
-          <div class="section-heading"><div><h2 id="comments-title">Đánh giá và bình luận</h2><p>Chấm điểm phim và chia sẻ cảm nhận, mọi người đều xem được.</p></div></div>
-          <div data-ro-rating></div>
-          <div data-ro-comments="write"></div>
+        <section class="watch-comments details-panel" aria-labelledby="watch-comments-title" data-watch-comments data-current-episode="1">
+          <div class="watch-comments__heading">
+            <div>
+              <h2 id="watch-comments-title">Bình luận</h2>
+              <p class="text-subtle">Chia sẻ cảm nghĩ của bạn về tập phim.</p>
+            </div>
+            <i class="bi bi-chat-square-text" aria-hidden="true"></i>
+          </div>
+          <form class="watch-comment-composer" data-comment-form>
+            <span class="watch-comment-avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
+            <div class="watch-comment-composer__body">
+              <label for="watch-comment">Viết bình luận của bạn</label>
+              <textarea id="watch-comment" name="comment" rows="4" maxlength="1000" placeholder="Bạn nghĩ gì về tập phim này?" required data-comment-input></textarea>
+              <div class="watch-comment-composer__actions">
+                <button class="btn btn-accent" type="submit" disabled data-comment-submit>
+                  <i class="bi bi-send" aria-hidden="true"></i> Gửi bình luận
+                </button>
+              </div>
+            </div>
+          </form>
+          <p class="watch-comment-status" role="status" aria-live="polite" data-comment-status></p>
+          <div class="watch-comment-feed">
+            <h3>Bình luận của người xem <span data-comment-count>0</span></h3>
+            <p class="watch-comment-empty text-subtle" data-comment-empty>Chưa có bình luận nào cho tập này.</p>
+            <ul class="watch-comment-list" data-comment-list></ul>
+          </div>
         </section>
-      </div>
-      <div class="container">
-        <div class="empty-state" data-watch-empty="" hidden>
-          <i class="bi bi-film" aria-hidden="true"></i>
-          <h1>Không tìm thấy phim</h1>
-          <p>Phim bạn muốn xem không có trong danh sách hiện tại.</p>
-          <a class="btn btn-accent" href="../index.html"><i class="bi bi-house"></i> Về trang chủ</a>
-        </div>
       </div>
     </main>
     <footer class="footer">
@@ -159,9 +163,6 @@
           <div class="col-6 col-lg-3">
             <h2 class="footer-title">Khám phá</h2>
             <ul class="footer-links">
-              <li>
-                <a href="../index.html">Trang chủ</a>
-              </li>
               <li>
                 <a href="category.html">Danh mục</a>
               </li>
@@ -194,13 +195,6 @@
       </div>
     </footer>
   </div>
-  <script defer src="../assets/js/data.js"></script>
-  <script defer src="../assets/js/config.js"></script>
-  <script defer src="../assets/js/comments.js"></script>
   <script defer src="../assets/js/app.js"></script>
-  <button class="scroll-to-top" type="button" data-scroll-to-top hidden>
-    <span>Quay lại đầu trang</span>
-    <i class="bi bi-chevron-double-up" aria-hidden="true"></i>
-  </button>
 </body>
 </html>

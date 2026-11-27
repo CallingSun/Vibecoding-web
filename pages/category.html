@@ -13,19 +13,16 @@
   <link href="../assets/css/components.css" rel="stylesheet">
   <link href="../assets/css/pages.css" rel="stylesheet">
   <link href="../assets/css/responsive.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&amp;icon_names=person&amp;display=block" rel="stylesheet">
-  <link href="../assets/css/auth.css" rel="stylesheet">
-  <script defer src="../assets/js/auth.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Đi tới nội dung chính</a>
   <div class="site-shell">
     <header class="site-header">
       <div class="container">
         <div class="header-row">
-          <a class="brand" href="../index.html" aria-label="Học viện Ngân hàng - Trang chủ"><img src=
-          "../assets/logo/hvnh1.png" alt="Học viện Ngân hàng"></a>
+          <a class="brand" href="../index.html" aria-label="RoPhim - Trang chủ"><img src=
+          "../assets/logo/hvnh2.png" alt="BAV Học viện Ngân hàng"></a>
           <nav class="desktop-nav" aria-label="Điều hướng chính">
-            <a href="../index.html">Trang chủ</a>
             <a class="active" href="category.html">Chủ đề</a>
             <details class="nav-dropdown nav-dropdown--genres">
               <summary>Thể loại <i class="bi bi-caret-down-fill" aria-hidden="true"></i></summary>
@@ -48,11 +45,6 @@
             <a href="schedule.html">Lịch chiếu</a>
           </nav>
           <div class="header-actions">
-            <a class="account-link" data-account-login href="login.html" aria-label="Đăng nhập"><span class="material-symbols-outlined" aria-hidden="true">person</span></a>
-            <details class="account-menu" data-account-menu hidden>
-              <summary aria-label="Tài khoản user"><span class="material-symbols-outlined" aria-hidden="true">person</span><span class="account-name">user</span></summary>
-              <div class="account-menu__panel"><a href="favorites.html">Danh sách yêu thích</a><button type="button" data-account-logout>Đăng xuất</button></div>
-            </details>
             <form class="header-search" action="search.html" method="get" role="search">
               <input type="search" name="q" aria-label="Tìm kiếm phim" placeholder="Tìm phim, diễn viên">
               <button type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
@@ -60,6 +52,9 @@
             <a class="search-link header-search-mobile" href="search.html" aria-label="Tìm kiếm"><i class=
             "bi bi-search"></i></a><a class="header-saved" href="favorites.html"><i class=
             "bi bi-heart"></i> Danh sách</a>
+            <a class="btn btn-accent header-login" href="login.html" aria-label="Đăng nhập">
+              <i class="bi bi-person" aria-hidden="true"></i><span>Đăng nhập</span>
+            </a>
           </div>
           <details class="mobile-menu">
             <summary aria-label="Mở menu">
@@ -95,10 +90,16 @@
           </div>
           <div class="filter-box">
             <div class="filter-list" role="group" aria-label="Bộ lọc phim">
-              <a class="active" href="category.html" data-catalog-filter="all">Tất cả</a><a href="category.html?loc=series" data-catalog-filter="series">Phim bộ</a><a href="category.html?loc=single" data-catalog-filter="single">Phim lẻ</a><a href=
-              "category.html?loc=romance" data-catalog-filter="romance">Tình cảm</a><a href="category.html?loc=korea" data-catalog-filter="korea">Hàn
-              Quốc</a><a href="category.html?loc=mystery" data-catalog-filter="mystery">Bí ẩn</a><a href=
-              "category.html?loc=historical" data-catalog-filter="historical">Cổ trang</a>
+              <a class="active" href="category.html" data-catalog-filter="all">Tất cả</a>
+              <a href="category.html?loc=series" data-catalog-filter="series">Phim bộ</a>
+              <a href="category.html?loc=single" data-catalog-filter="single">Phim lẻ</a>
+              <a href="category.html?loc=romance" data-catalog-filter="romance">Tình cảm</a>
+              <a href="category.html?loc=historical" data-catalog-filter="historical">Cổ trang</a>
+              <a href="category.html?loc=action" data-catalog-filter="action">Hành động</a>
+              <a href="category.html?loc=comedy" data-catalog-filter="comedy">Hài hước</a>
+              <a href="category.html?loc=korea" data-catalog-filter="korea">Hàn Quốc</a>
+              <a href="category.html?loc=china" data-catalog-filter="china">Trung Quốc</a>
+              <a href="category.html?loc=mystery" data-catalog-filter="mystery">Bí ẩn</a>
             </div><select class="form-select sort-select" data-catalog-sort="" aria-label="Sắp xếp phim">
               <option value="newest">
                 Mới cập nhật
@@ -118,12 +119,12 @@
           <div class="section-heading">
             <div>
               <h2>Phim mới cập nhật</h2>
-              <p data-catalog-count="">Hiển thị 10 tựa phim</p>
+              <p data-catalog-count="">Hiển thị 12 tựa phim</p>
             </div><span class="pill" data-catalog-status=""><i class="bi bi-funnel"></i> Tất cả phim</span>
           </div>
-          <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3 g-lg-4">
+          <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3 g-lg-4" data-catalog-grid>
             <div class="col" data-catalog-card="series korea romance comedy psychology" data-sort-score="8.6" data-sort-year="2026">
-              <a class="movie-card" href="movie-detail.html?id=can-this-love-be-translated">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt=
                 "Tiếng yêu này anh dịch được không?"><span class="movie-card__status">Tập 12</span><span class=
@@ -135,7 +136,7 @@
               </div></a>
             </div>
             <div class="col" data-catalog-card="series korea romance comedy school" data-sort-score="8.3" data-sort-year="2026">
-              <a class="movie-card" href="movie-detail.html?id=my-bias-my-boss">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/my-bias-my-boss.webp" alt=
                 "Sếp Chính Là Thần Tượng"><span class="movie-card__status">Tập 10</span><span class=
@@ -147,7 +148,7 @@
               </div></a>
             </div>
             <div class="col" data-catalog-card="series korea romance family psychology" data-sort-score="8.4" data-sort-year="2024">
-              <a class="movie-card" href="movie-detail.html?id=serendipitys-embrace">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/serendipitys-embrace.webp" alt=
                 "Phải Chăng Là Định Mệnh?"><span class="movie-card__status">Tập 8</span><span class=
@@ -159,7 +160,7 @@
               </div></a>
             </div>
             <div class="col" data-catalog-card="series korea romance comedy school music short animation" data-sort-score="8.1" data-sort-year="2020">
-              <a class="movie-card" href="movie-detail.html?id=seven-days-of-romance">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/seven-days-of-romance.jpg" alt=
                 "7 Ngày Lãng Mạn"><span class="movie-card__status">Tập 10</span><span class=
@@ -171,7 +172,7 @@
               </div></a>
             </div>
             <div class="col" data-catalog-card="single thailand romance mystery thriller fantasy" data-sort-score="8.0" data-sort-year="2025">
-              <a class="movie-card" href="movie-detail.html?id=spooky-in-love">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/spooky-in-love.webp" alt=
                 "Chuyện tình ma quái"><span class="movie-card__status">Full</span><span class=
@@ -183,7 +184,7 @@
               </div></a>
             </div>
             <div class="col" data-catalog-card="single vietnam romance mystery thriller crime" data-sort-score="8.2" data-sort-year="2025">
-              <a class="movie-card" href="movie-detail.html?id=sin-and-love">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/sin-and-love.webp" alt=
                 "Tình Yêu Và Tội Lỗi"><span class="movie-card__status">Full</span><span class=
@@ -195,7 +196,7 @@
               </div></a>
             </div>
             <div class="col" data-catalog-card="series korea romance mystery action crime thriller" data-sort-score="8.1" data-sort-year="2018">
-              <a class="movie-card" href="movie-detail.html?id=terius-behind-me">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/terius-behind-me.jpg" alt=
                 "Điệp Viên Terius"><span class="movie-card__status">Tập 16</span><span class=
@@ -206,8 +207,8 @@
                 · 2018</span>
               </div></a>
             </div>
-            <div class="col" data-catalog-card="single china historical mystery fantasy" data-sort-score="8.1" data-sort-year="2016">
-              <a class="movie-card" href="movie-detail.html?id=mirror-of-the-witch">
+            <div class="col" data-catalog-card="series korea historical mystery fantasy" data-sort-score="8.1" data-sort-year="2016">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/mirror-of-the-witch.jpg" alt=
                 "Phù Thủy Trong Gương"><span class="movie-card__status">Full</span><span class=
@@ -219,7 +220,7 @@
               </div></a>
             </div>
             <div class="col" data-catalog-card="series korea romance historical family" data-sort-score="8.0" data-sort-year="2017">
-              <a class="movie-card" href="movie-detail.html?id=saimdang-lights-diary">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/saimdang-lights-diary.jpg" alt=
                 "Saimdang, Nhật Ký Ánh Sáng"><span class="movie-card__status">Tập 30</span><span class=
@@ -230,8 +231,8 @@
                 · 2017</span>
               </div></a>
             </div>
-            <div class="col" data-catalog-card="series japan family psychology documentary" data-sort-score="8.2" data-sort-year="2025">
-              <a class="movie-card" href="movie-detail.html?id=transit-love">
+            <div class="col" data-catalog-card="series korea romance psychology" data-sort-score="8.2" data-sort-year="2025">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/transit-love.jpg" alt=
                 "Transit Love"><span class="movie-card__status">Tập 20</span><span class=
@@ -262,9 +263,6 @@
           <div class="col-6 col-lg-3">
             <h2 class="footer-title">Khám phá</h2>
             <ul class="footer-links">
-              <li>
-                <a href="../index.html">Trang chủ</a>
-              </li>
               <li>
                 <a href="category.html">Danh mục</a>
               </li>
@@ -297,11 +295,6 @@
       </div>
     </footer>
   </div>
-  <script defer src="../assets/js/data.js"></script>
   <script defer src="../assets/js/app.js"></script>
-  <button class="scroll-to-top" type="button" data-scroll-to-top hidden>
-    <span>Quay lại đầu trang</span>
-    <i class="bi bi-chevron-double-up" aria-hidden="true"></i>
-  </button>
 </body>
 </html>

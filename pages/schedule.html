@@ -13,19 +13,16 @@
   <link href="../assets/css/components.css" rel="stylesheet">
   <link href="../assets/css/pages.css" rel="stylesheet">
   <link href="../assets/css/responsive.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&amp;icon_names=person&amp;display=block" rel="stylesheet">
-  <link href="../assets/css/auth.css" rel="stylesheet">
-  <script defer src="../assets/js/auth.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Đi tới nội dung chính</a>
   <div class="site-shell">
     <header class="site-header">
       <div class="container">
         <div class="header-row">
-          <a class="brand" href="../index.html" aria-label="Học viện Ngân hàng - Trang chủ"><img src=
-          "../assets/logo/hvnh1.png" alt="Học viện Ngân hàng"></a>
+          <a class="brand" href="../index.html" aria-label="RoPhim - Trang chủ"><img src=
+          "../assets/logo/hvnh2.png" alt="BAV Học viện Ngân hàng"></a>
           <nav class="desktop-nav" aria-label="Điều hướng chính">
-            <a href="../index.html">Trang chủ</a>
             <a href="category.html">Chủ đề</a>
             <details class="nav-dropdown nav-dropdown--genres">
               <summary>Thể loại <i class="bi bi-caret-down-fill" aria-hidden="true"></i></summary>
@@ -55,16 +52,14 @@
             chiếu</a>
           </nav>
           <div class="header-actions">
-            <a class="account-link" data-account-login href="login.html" aria-label="Đăng nhập"><span class="material-symbols-outlined" aria-hidden="true">person</span></a>
-            <details class="account-menu" data-account-menu hidden>
-              <summary aria-label="Tài khoản user"><span class="material-symbols-outlined" aria-hidden="true">person</span><span class="account-name">user</span></summary>
-              <div class="account-menu__panel"><a href="favorites.html">Danh sách yêu thích</a><button type="button" data-account-logout>Đăng xuất</button></div>
-            </details>
             <form class="header-search" action="search.html" method="get" role="search">
               <input type="search" name="q" aria-label="Tìm kiếm phim" placeholder="Tìm phim, diễn viên">
               <button type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
             </form><a class="search-link header-search-mobile" href="search.html" aria-label="Tìm kiếm"><i class="bi bi-search"></i></a>
             <a class="header-saved" href="favorites.html"><i class="bi bi-heart"></i> Danh sách</a>
+            <a class="btn btn-accent header-login" href="login.html" aria-label="Đăng nhập">
+              <i class="bi bi-person" aria-hidden="true"></i><span>Đăng nhập</span>
+            </a>
           </div>
           <details class="mobile-menu">
             <summary aria-label="Mở menu"><i class="bi bi-list fs-4"></i></summary>
@@ -97,59 +92,59 @@
         <div class="container">
           <div class="schedule-tabs" role="tablist" aria-label="Chọn ngày chiếu">
             <button class="schedule-tab active" type="button" role="tab" aria-selected="true"
-            data-schedule-day="today">Hôm nay <small>13/11</small></button> <button class="schedule-tab"
+            data-schedule-day="today">Hôm nay <small>12/09</small></button> <button class="schedule-tab"
             type="button" role="tab" aria-selected="false" data-schedule-day="tomorrow">Ngày mai
-            <small>14/11</small></button> <button class="schedule-tab" type="button" role="tab"
-            aria-selected="false" data-schedule-day="weekend">Chủ nhật <small>15/11</small></button>
+            <small>13/09</small></button> <button class="schedule-tab" type="button" role="tab"
+            aria-selected="false" data-schedule-day="weekend">Chủ nhật <small>14/09</small></button>
           </div>
           <p class="schedule-note" data-schedule-message="">4 tựa phim được cập nhật hôm nay.</p>
           <div class="schedule-grid">
             <article class="schedule-item" data-schedule-item="today tomorrow">
-              <time datetime="2026-11-13T09:00">09:00</time> <img src=
+              <time datetime="2026-09-12T09:00">09:00</time> <img src=
               "../assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt=
               "Tiếng yêu này anh dịch được không?">
               <div class="schedule-item__body">
                 <span class="pill">Tập 12</span>
                 <h2>Tiếng yêu này anh dịch được không?</h2>
                 <p>Can This Love Be Translated? · Phụ đề Việt</p>
-              </div><a class="btn btn-ghost btn-sm" href="watch.html?id=can-this-love-be-translated&amp;tap=12">Xem ngay</a>
+              </div><a class="btn btn-ghost btn-sm" href="watch.html?tap=12">Xem ngay</a>
             </article>
             <article class="schedule-item" data-schedule-item="today weekend">
-              <time datetime="2026-11-13T12:00">12:00</time> <img src=
+              <time datetime="2026-09-12T12:00">12:00</time> <img src=
               "../assets/images/posters/korean-romance/my-bias-my-boss.webp" alt="Sếp Chính Là Thần Tượng">
               <div class="schedule-item__body">
                 <span class="pill">Tập 10</span>
                 <h2>Sếp Chính Là Thần Tượng</h2>
                 <p>My Bias, My Boss · Phụ đề Việt</p>
-              </div><a class="btn btn-ghost btn-sm" href="watch.html?id=my-bias-my-boss&amp;tap=10">Xem ngay</a>
+              </div><a class="btn btn-ghost btn-sm" href="watch.html?tap=10">Xem ngay</a>
             </article>
             <article class="schedule-item" data-schedule-item="today tomorrow weekend">
-              <time datetime="2026-11-13T18:30">18:30</time> <img src=
+              <time datetime="2026-09-12T18:30">18:30</time> <img src=
               "../assets/images/posters/korean-romance/serendipitys-embrace.webp" alt=
               "Phải Chăng Là Định Mệnh?">
               <div class="schedule-item__body">
                 <span class="pill">Tập 8</span>
                 <h2>Phải Chăng Là Định Mệnh?</h2>
                 <p>Serendipity's Embrace · Phụ đề Việt</p>
-              </div><a class="btn btn-ghost btn-sm" href="watch.html?id=serendipitys-embrace&amp;tap=8">Xem ngay</a>
+              </div><a class="btn btn-ghost btn-sm" href="watch.html?tap=8">Xem ngay</a>
             </article>
             <article class="schedule-item" data-schedule-item="today tomorrow">
-              <time datetime="2026-11-13T21:00">21:00</time> <img src=
+              <time datetime="2026-09-12T21:00">21:00</time> <img src=
               "../assets/images/posters/korean-romance/spooky-in-love.webp" alt="Chuyện tình ma quái">
               <div class="schedule-item__body">
                 <span class="pill">Tập 12</span>
                 <h2>Chuyện tình ma quái</h2>
                 <p>Spooky in Love · Phụ đề Việt</p>
-              </div><a class="btn btn-ghost btn-sm" href="watch.html?id=spooky-in-love&amp;tap=12">Xem ngay</a>
+              </div><a class="btn btn-ghost btn-sm" href="watch.html?tap=12">Xem ngay</a>
             </article>
             <article class="schedule-item" data-schedule-item="tomorrow weekend">
-              <time datetime="2026-11-14T20:00">20:00</time> <img src=
+              <time datetime="2026-09-13T20:00">20:00</time> <img src=
               "../assets/images/posters/korean-romance/seven-days-of-romance.jpg" alt="7 Ngày Lãng Mạn">
               <div class="schedule-item__body">
                 <span class="pill">Tập 10</span>
                 <h2>7 Ngày Lãng Mạn</h2>
                 <p>7 Days of Romance · Phụ đề Việt</p>
-              </div><a class="btn btn-ghost btn-sm" href="watch.html?id=seven-days-of-romance&amp;tap=10">Xem ngay</a>
+              </div><a class="btn btn-ghost btn-sm" href="watch.html?tap=10">Xem ngay</a>
             </article>
           </div>
         </div>
@@ -166,9 +161,6 @@
           <div class="col-6 col-lg-3">
             <h2 class="footer-title">Khám phá</h2>
             <ul class="footer-links">
-              <li>
-                <a href="../index.html">Trang chủ</a>
-              </li>
               <li>
                 <a href="category.html">Danh mục</a>
               </li>
@@ -201,11 +193,6 @@
       </div>
     </footer>
   </div>
-  <script defer src="../assets/js/data.js"></script>
   <script defer src="../assets/js/app.js"></script>
-  <button class="scroll-to-top" type="button" data-scroll-to-top hidden>
-    <span>Quay lại đầu trang</span>
-    <i class="bi bi-chevron-double-up" aria-hidden="true"></i>
-  </button>
 </body>
 </html>

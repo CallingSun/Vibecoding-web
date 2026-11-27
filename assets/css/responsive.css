@@ -1,3 +1,19 @@
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .header-search {
+    width: 170px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px), (max-width: 374.98px) {
+  .header-login {
+    width: 40px;
+    padding: 0;
+  }
+  .header-login span {
+    display: none;
+  }
+}
+
 @media (max-width: 1199.98px) {
   .desktop-nav,
   .header-search,
@@ -14,7 +30,26 @@
     margin-left: 0;
   }
   .home-hero {
-    min-height: 570px;
+    height: 650px;
+  }
+  .hero-content {
+    min-height: 480px;
+    padding-bottom: 1.5rem;
+  }
+  .hero-thumbnails {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    overflow-x: auto;
+    margin-bottom: 2rem;
+    padding: 0.25rem 0 0.5rem;
+    scrollbar-width: none;
+  }
+  .hero-thumbnails::-webkit-scrollbar {
+    display: none;
+  }
+  .hero-thumbnail {
+    flex: 0 0 86px;
   }
   .community-insights {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -24,6 +59,12 @@
   }
   .community-list:nth-child(-n + 2) {
     border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .home-hero .container {
+    width: 100%;
   }
 }
 
@@ -83,19 +124,23 @@
     gap: 0.7rem;
   }
   .brand img {
-    width: auto;
-    height: 42px;
+    width: 116px;
   }
   .mobile-menu-panel {
     inset: 62px 0 auto;
     max-height: calc(100vh - 62px);
   }
   .home-hero {
-    min-height: 520px;
+    margin-top: -62px;
+    height: 630px;
     align-items: end;
+    padding-top: 62px;
   }
   .hero-backdrop {
     object-position: 62% center;
+  }
+  .home-hero.has-wide-art .hero-backdrop {
+    object-position: var(--hero-mobile-position, 62% center);
   }
   .home-hero::before {
     background:
@@ -103,13 +148,22 @@
       linear-gradient(0deg, var(--bg), transparent 34%);
   }
   .hero-content {
-    padding: 4rem 0 4rem;
+    min-height: 470px;
+    padding: 4.5rem 0 1.5rem;
   }
   .hero-summary {
     font-size: 0.92rem;
   }
   .hero-title {
-    font-size: clamp(2.1rem, 11vw, 3.15rem);
+    max-width: 100%;
+    font-size: clamp(1.95rem, 8.2vw, 2.65rem);
+    overflow-wrap: anywhere;
+  }
+  .hero-original-title {
+    font-size: 0.9rem;
+  }
+  .hero-thumbnails {
+    margin-bottom: 1.5rem;
   }
   .section-heading {
     align-items: end;
@@ -186,56 +240,6 @@
   .detail-copy .description {
     text-align: left;
   }
-  .about-hero {
-    padding-bottom: 2.8rem;
-  }
-  .about-hero .site-breadcrumb {
-    margin-bottom: 1.35rem;
-  }
-  .about-hero__title {
-    font-size: clamp(2.35rem, 10vw, 3.25rem);
-  }
-  .about-hero__lead {
-    font-size: 1rem;
-  }
-  .about-hero__facts {
-    gap: 0.55rem 0.85rem;
-  }
-  .about-art {
-    min-height: 360px;
-    border-radius: 1rem;
-  }
-  .about-art__poster {
-    width: 31%;
-  }
-  .about-art__poster--one {
-    left: 5%;
-  }
-  .about-art__poster--two {
-    left: 34%;
-  }
-  .about-art__poster--three {
-    right: 4%;
-  }
-  .about-art__note {
-    top: 5%;
-    right: 4%;
-    font-size: 0.68rem;
-  }
-  .about-card--feature {
-    min-height: 0;
-  }
-  .actors-toolbar {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
-  .actors-search {
-    width: 100%;
-  }
-  .actors-count {
-    padding-left: 0.1rem;
-  }
   .footer-main {
     padding-top: 2rem;
   }
@@ -256,18 +260,6 @@
   }
 }
 
-@media (max-width: 575.98px) {
-  .video-local-preview__play {
-    min-width: 56px;
-    width: 56px;
-    min-height: 56px;
-    height: 56px;
-  }
-  .video-local-preview__content h2 {
-    font-size: 1.15rem;
-  }
-}
-
 @media (max-width: 420px) {
   .section-heading {
     align-items: flex-start;
@@ -285,23 +277,9 @@
     font-size: 0.9rem;
   }
   .movie-card__title {
-    font-size: 0.9rem;
+    font-size: 0.86rem;
   }
   .movie-card__sub {
-    font-size: 0.75rem;
-  }
-  .about-art {
-    min-height: 300px;
-  }
-  .about-art__poster {
-    width: 32%;
-  }
-  .about-art__poster figcaption {
-    font-size: 0.62rem;
-  }
-  .about-art__note {
-    gap: 0.3rem;
-    padding: 0.45rem 0.6rem;
-    font-size: 0.62rem;
+    font-size: 0.72rem;
   }
 }

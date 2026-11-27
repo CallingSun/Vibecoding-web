@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content=
-  "RoPhim giúp bạn khám phá phim lẻ, phim bộ và hoạt hình theo thể loại, quốc gia và tâm trạng; theo dõi lịch chiếu và lưu phim yêu thích dễ dàng.">
+  "RoPhim – phim mới, phim hay và series được cập nhật mỗi ngày.">
   <title>RoPhim | Xem phim hay mỗi ngày</title>
   <link rel="icon" href="assets/logo/hvnh1.png" type="image/png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,38 +14,48 @@
   <link href="assets/css/components.css" rel="stylesheet">
   <link href="assets/css/pages.css" rel="stylesheet">
   <link href="assets/css/responsive.css" rel="stylesheet">
-  <link href="assets/css/comments.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&amp;icon_names=person&amp;display=block" rel="stylesheet">
-  <link href="assets/css/auth.css" rel="stylesheet">
-  <script defer src="assets/js/auth.js"></script>
 </head>
-<body>
+<body class="home-page">
+  <a class="skip-link" href="#main-content">Đi tới nội dung chính</a>
   <div class="site-shell">
     <header class="site-header">
       <div class="container">
         <div class="header-row">
-          <a class="brand" href="index.html" aria-label="Học viện Ngân hàng - Trang chủ"><img src=
-          "assets/logo/hvnh1.png" alt="Học viện Ngân hàng"></a>
+          <a class="brand" href="index.html" aria-label="RoPhim - Trang chủ"><img src=
+          "assets/logo/hvnh2.png" alt="BAV Học viện Ngân hàng"></a>
           <nav class="desktop-nav" aria-label="Điều hướng chính">
-            <a class="active" href="index.html">Trang chủ</a>
+            <a href="pages/category.html">Chủ đề</a>
+            <details class="nav-dropdown nav-dropdown--genres">
+              <summary>Thể loại <i class="bi bi-caret-down-fill" aria-hidden="true"></i></summary>
+              <div class="nav-dropdown-panel nav-dropdown-panel--genres">
+                <a href="pages/category.html?loc=romance">Tình cảm</a><a href="pages/category.html?loc=mystery">Bí ẩn</a><a href="pages/category.html?loc=family">Gia đình</a><a href="pages/category.html?loc=comedy">Hài hước</a>
+                <a href="pages/category.html?loc=historical">Cổ trang</a><a href="pages/category.html?loc=action">Hành động</a><a href="pages/category.html?loc=thriller">Kinh dị</a><a href="pages/category.html?loc=school">Học đường</a>
+                <a href="pages/category.html?loc=psychology">Tâm lý</a><a href="pages/category.html?loc=crime">Hình sự</a><a href="pages/category.html?loc=fantasy">Viễn tưởng</a><a href="pages/category.html?loc=documentary">Tài liệu</a>
+                <a href="pages/category.html?loc=romance">Lãng mạn</a><a href="pages/category.html?loc=music">Âm nhạc</a><a href="pages/category.html?loc=animation">Hoạt hình</a><a href="pages/category.html?loc=short">Phim ngắn</a>
+              </div>
+            </details>
             <a href="pages/category.html?loc=single">Phim lẻ</a>
             <a href="pages/category.html?loc=series">Phim bộ</a>
-            <a href="pages/category.html?loc=animation">Hoạt hình</a>
+            <details class="nav-dropdown nav-dropdown--countries">
+              <summary>Quốc gia <i class="bi bi-caret-down-fill" aria-hidden="true"></i></summary>
+              <div class="nav-dropdown-panel nav-dropdown-panel--countries">
+                <a href="pages/category.html?loc=korea">Hàn Quốc</a><a href="pages/category.html?loc=china">Trung Quốc</a><a href="pages/category.html?loc=japan">Nhật Bản</a><a href="pages/category.html?loc=thailand">Thái Lan</a><a href="pages/category.html?loc=usa">Âu Mỹ</a><a href="pages/category.html?loc=vietnam">Việt Nam</a>
+              </div>
+            </details>
+            <a href="pages/actors.html">Diễn viên</a>
             <a href="pages/schedule.html">Lịch chiếu</a>
-            <a href="pages/favorites.html">Danh sách của tôi</a>
           </nav>
           <div class="header-actions">
-            <a class="account-link" data-account-login href="pages/login.html" aria-label="Đăng nhập"><span class="material-symbols-outlined" aria-hidden="true">person</span></a>
-            <details class="account-menu" data-account-menu hidden>
-              <summary aria-label="Tài khoản user"><span class="material-symbols-outlined" aria-hidden="true">person</span><span class="account-name">user</span></summary>
-              <div class="account-menu__panel"><a href="pages/favorites.html">Danh sách yêu thích</a><button type="button" data-account-logout>Đăng xuất</button></div>
-            </details>
             <form class="header-search" action="pages/search.html" method="get" role="search">
-              <input type="search" name="q" aria-label="Tìm kiếm phim" placeholder="Tìm kiếm phim">
+              <input type="search" name="q" aria-label="Tìm kiếm phim" placeholder="Tìm phim, diễn viên">
               <button type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
             </form>
             <a class="search-link header-search-mobile" href="pages/search.html" aria-label="Tìm kiếm"><i class=
-            "bi bi-search"></i></a>
+            "bi bi-search"></i></a><a class="header-saved" href="pages/favorites.html"><i class=
+            "bi bi-heart"></i> Danh sách</a>
+            <a class="btn btn-accent header-login" href="pages/login.html" aria-label="Đăng nhập">
+              <i class="bi bi-person" aria-hidden="true"></i><span>Đăng nhập</span>
+            </a>
           </div>
           <details class="mobile-menu">
             <summary aria-label="Mở menu">
@@ -53,11 +63,14 @@
             </summary>
             <nav class="mobile-menu-panel" aria-label="Menu điện thoại">
               <a class="active" href="index.html">Trang chủ</a>
+              <a href="pages/category.html">Chủ đề</a>
+              <a href="pages/category.html?loc=romance">Thể loại</a>
               <a href="pages/category.html?loc=single">Phim lẻ</a>
               <a href="pages/category.html?loc=series">Phim bộ</a>
-              <a href="pages/category.html?loc=animation">Hoạt hình</a>
+              <a href="pages/category.html?loc=korea">Quốc gia</a>
+              <a href="pages/actors.html">Diễn viên</a>
               <a href="pages/schedule.html">Lịch chiếu</a>
-              <a href="pages/favorites.html">Danh sách của tôi</a>
+              <a href="pages/favorites.html">Danh sách</a>
             </nav>
           </details>
         </div>
@@ -73,77 +86,32 @@
               Phim nổi bật tuần này
             </div>
             <h1 class="hero-title" id="hero-title" data-hero-title="">Tiếng yêu này anh dịch được không?</h1>
+            <p class="hero-original-title" data-hero-original-title>Can This Love Be Translated?</p>
             <div class="hero-meta" data-hero-meta="">
-              <span class="hero-meta__badge"><i class="bi bi-star-fill text-accent" aria-hidden="true"></i> 8.6</span><span class="hero-meta__badge">2026</span><span class="hero-meta__badge">12 tập</span><span class="hero-meta__badge hero-meta__badge--accent">T16</span>
+              <span><i class="bi bi-star-fill text-accent"></i> 8.6</span><span>2026</span><span>12 tập</span><span class="pill pill--accent">T16</span>
             </div>
             <p class="hero-summary" data-hero-summary="">Một cuộc gặp gỡ tình cờ biến những khác biệt về ngôn ngữ thành khởi đầu dịu dàng cho một chuyện tình không ai ngờ tới.</p>
             <div class="hero-actions">
-              <a class="btn btn-accent" href="pages/watch.html?id=can-this-love-be-translated&amp;tap=1" data-hero-watch=""><i class="bi bi-play-fill"></i> Xem
-              ngay</a><a class="btn btn-ghost" href="pages/movie-detail.html?id=can-this-love-be-translated" data-hero-info=""><i class="bi bi-info-circle"></i>
+              <a class="btn btn-accent" href="pages/watch.html?phim=can-this-love-be-translated&amp;tap=1" data-hero-watch><i class="bi bi-play-fill"></i> Xem
+              ngay</a><a class="btn btn-ghost" href="pages/movie-detail.html?phim=can-this-love-be-translated" data-hero-detail><i class="bi bi-info-circle"></i>
               Thông tin phim</a>
             </div>
-            <div class="hero-dots" data-hero-dots="" role="group" aria-label="Chọn phim nổi bật"></div>
           </div>
+          <div class="hero-thumbnails" data-hero-thumbnails role="group" aria-label="Chọn phim nổi bật"></div>
         </div>
       </section>
-      <section class="page-section about-features-section" aria-labelledby="home-intro-title">
+      <section class="page-section topic-section" aria-labelledby="topic-title">
         <div class="container">
           <div class="section-heading">
-            <div>
-              <span class="section-eyebrow">Chào mừng đến với RoPhim</span>
-              <h2 id="home-intro-title">Tìm câu chuyện tiếp theo để cùng thưởng thức</h2>
-            </div>
+            <div><h2 id="topic-title">Bạn muốn xem gì hôm nay?</h2><p>Khám phá phim theo tâm trạng và chủ đề yêu thích.</p></div>
           </div>
-          <div class="row g-4 align-items-stretch mb-4">
-            <div class="col-lg-7">
-              <div class="about-card h-100">
-                <h3 class="h4">Một không gian khám phá phim gần gũi và dễ sử dụng</h3>
-                <p class="text-subtle">RoPhim tập hợp những lựa chọn phim lẻ, phim bộ và hoạt hình trong một giao diện trực quan. Từ phim tình cảm nhẹ nhàng đến những câu chuyện tâm lý, hài hước hay cổ trang, bạn có thể bắt đầu từ điều mình yêu thích và khám phá thêm những tựa phim mới.</p>
-                <p class="text-subtle">Trang chủ giới thiệu phim nổi bật, danh sách được quan tâm và lịch chiếu để bạn tiện theo dõi. Mỗi trang phim cung cấp phần giới thiệu, thông tin cơ bản và danh sách tập; khi bắt gặp một tựa phim muốn xem sau, hãy thêm vào Danh sách của tôi để dễ dàng tìm lại.</p>
-                <p class="text-subtle mb-0">Bạn có thể tìm theo tên phim, duyệt danh mục theo thể loại hoặc quốc gia, rồi mở trang chi tiết để xem nội dung trước khi lựa chọn. Những lối đi rõ ràng này giúp việc chọn phim trở nên nhẹ nhàng hơn, dù bạn đã có sẵn tựa phim trong đầu hay chỉ muốn tìm cảm hứng cho buổi tối.</p>
-              </div>
-            </div>
-            <div class="col-lg-5">
-              <div class="details-panel h-100">
-                <h3 class="h4">Bắt đầu từ điều bạn đang tìm</h3>
-                <p class="text-subtle">Mỗi người có một cách chọn phim riêng. RoPhim sắp xếp các điểm khám phá quen thuộc để bạn chuyển nhanh từ ý tưởng đến lựa chọn phù hợp.</p>
-                <ul class="list-unstyled mb-4">
-                  <li class="mb-3"><i class="bi bi-compass text-accent me-2" aria-hidden="true"></i><strong>Duyệt danh mục</strong><br><span class="text-subtle">Chọn phim lẻ, phim bộ, hoạt hình hoặc khám phá theo thể loại.</span></li>
-                  <li class="mb-3"><i class="bi bi-calendar3 text-accent me-2" aria-hidden="true"></i><strong>Theo dõi lịch chiếu</strong><br><span class="text-subtle">Xem các mốc lịch được giới thiệu và chủ động lên kế hoạch.</span></li>
-                  <li><i class="bi bi-heart text-accent me-2" aria-hidden="true"></i><strong>Lưu phim yêu thích</strong><br><span class="text-subtle">Gom những lựa chọn muốn xem vào danh sách cá nhân.</span></li>
-                </ul>
-                <div class="d-flex flex-wrap gap-2">
-                  <a class="btn btn-accent" href="pages/category.html"><i class="bi bi-grid me-1" aria-hidden="true"></i> Khám phá danh mục</a>
-                  <a class="btn btn-ghost" href="pages/about.html">Tìm hiểu thêm</a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row g-3">
-            <div class="col-md-4">
-              <article class="about-card about-card--feature">
-                <span class="about-card__icon"><i class="bi bi-film" aria-hidden="true"></i></span>
-                <span class="about-card__index">01 / KHÁM PHÁ</span>
-                <h2>Chọn theo thể loại và tâm trạng</h2>
-                <p>Bắt đầu từ thể loại yêu thích hoặc thử một chủ đề mới. Danh mục giúp bạn mở rộng lựa chọn thay vì chỉ quanh quẩn với những tựa phim đã biết.</p>
-              </article>
-            </div>
-            <div class="col-md-4">
-              <article class="about-card about-card--feature">
-                <span class="about-card__icon"><i class="bi bi-card-list" aria-hidden="true"></i></span>
-                <span class="about-card__index">02 / TÌM HIỂU</span>
-                <h2>Nắm thông tin trước khi xem</h2>
-                <p>Đọc phần giới thiệu, xem thông tin phim và duyệt danh sách tập ngay trên trang chi tiết để biết thêm về nội dung mình đang cân nhắc.</p>
-              </article>
-            </div>
-            <div class="col-md-4">
-              <article class="about-card about-card--feature">
-                <span class="about-card__icon"><i class="bi bi-bookmark-heart" aria-hidden="true"></i></span>
-                <span class="about-card__index">03 / THEO DÕI</span>
-                <h2>Lưu lại để xem khi thuận tiện</h2>
-                <p>Đánh dấu những bộ phim bạn quan tâm, xem lại danh sách đã lưu và tham khảo lịch chiếu để sắp xếp thời gian thưởng thức.</p>
-              </article>
-            </div>
+          <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3">
+            <div class="col"><a class="topic-chip topic-chip--image" style="--topic-image:url('../images/posters/korean-romance/can-this-love-be-translated-backdrop.webp')" href="pages/category.html?loc=romance"><span>Tình cảm<small>Xem chủ đề <i class="bi bi-arrow-up-right"></i></small></span></a></div>
+            <div class="col"><a class="topic-chip topic-chip--image" style="--topic-image:url('../images/posters/chinese-drama/ngu-phuc-lam-mon-backdrop.webp')" href="pages/category.html?loc=historical"><span>Cổ trang<small>Xem chủ đề <i class="bi bi-arrow-up-right"></i></small></span></a></div>
+            <div class="col"><a class="topic-chip topic-chip--image" style="--topic-image:url('../images/posters/chinese-drama/minh-chau-ky-dam-backdrop.webp')" href="pages/category.html?loc=action"><span>Hành động<small>Xem chủ đề <i class="bi bi-arrow-up-right"></i></small></span></a></div>
+            <div class="col"><a class="topic-chip topic-chip--image" style="--topic-image:url('../images/posters/korean-romance/my-bias-my-boss-backdrop.webp')" href="pages/category.html?loc=comedy"><span>Hài hước<small>Xem chủ đề <i class="bi bi-arrow-up-right"></i></small></span></a></div>
+            <div class="col"><a class="topic-chip topic-chip--image" style="--topic-image:url('../images/posters/chinese-drama/re-hien-backdrop.webp')" href="pages/category.html?loc=china"><span>Trung Quốc<small>Xem phim <i class="bi bi-arrow-up-right"></i></small></span></a></div>
+            <div class="col"><a class="topic-chip topic-chip--image" style="--topic-image:url('../images/posters/korean-romance/serendipitys-embrace-backdrop.webp')" href="pages/category.html?loc=korea"><span>Hàn Quốc<small>Xem phim <i class="bi bi-arrow-up-right"></i></small></span></a></div>
           </div>
         </div>
       </section>
@@ -163,57 +131,57 @@
                 <img class="comment-card__poster" src="assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt="">
                 <h3>Hà Nhi <span><i class="bi bi-gender-female"></i></span></h3>
                 <p>Nhẹ nhàng mà cuốn quá, xem liền mấy tập không dừng được.</p>
-                <a href="pages/movie-detail.html?id=can-this-love-be-translated"><i class="bi bi-play-fill"></i> Tiếng yêu này anh dịch được không?</a>
+                <a href="pages/movie-detail.html"><i class="bi bi-play-fill"></i> Tiếng yêu này anh dịch được không?</a>
               </article>
               <article class="comment-card">
                 <img class="comment-card__avatar" src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt="">
                 <img class="comment-card__poster" src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt="">
                 <h3>Minh Anh <span><i class="bi bi-gender-male"></i></span></h3>
                 <p>Diễn xuất tự nhiên, cặp chính càng xem càng thấy đáng yêu.</p>
-                <a href="pages/movie-detail.html?id=my-bias-my-boss"><i class="bi bi-play-fill"></i> Sếp Chính Là Thần Tượng</a>
+                <a href="pages/movie-detail.html"><i class="bi bi-play-fill"></i> Sếp Chính Là Thần Tượng</a>
               </article>
               <article class="comment-card">
                 <img class="comment-card__avatar" src="assets/images/posters/korean-romance/seven-days-of-romance.jpg" alt="">
                 <img class="comment-card__poster" src="assets/images/posters/korean-romance/seven-days-of-romance.jpg" alt="">
                 <h3>Thảo Vy <span><i class="bi bi-gender-female"></i></span></h3>
                 <p>Màu phim xinh và câu chuyện dễ thương, đúng gu mình luôn.</p>
-                <a href="pages/movie-detail.html?id=seven-days-of-romance"><i class="bi bi-play-fill"></i> 7 Ngày Lãng Mạn</a>
+                <a href="pages/movie-detail.html"><i class="bi bi-play-fill"></i> 7 Ngày Lãng Mạn</a>
               </article>
               <article class="comment-card">
                 <img class="comment-card__avatar" src="assets/images/posters/korean-romance/spooky-in-love.webp" alt="">
                 <img class="comment-card__poster" src="assets/images/posters/korean-romance/spooky-in-love.webp" alt="">
                 <h3>Bảo Ngọc <span><i class="bi bi-gender-female"></i></span></h3>
                 <p>Vừa hồi hộp vừa lãng mạn, nhạc phim nghe cũng rất hợp cảnh.</p>
-                <a href="pages/movie-detail.html?id=spooky-in-love"><i class="bi bi-play-fill"></i> Chuyện tình ma quái</a>
+                <a href="pages/movie-detail.html"><i class="bi bi-play-fill"></i> Chuyện tình ma quái</a>
               </article>
               <article class="comment-card">
                 <img class="comment-card__avatar" src="assets/images/posters/korean-romance/sin-and-love.webp" alt="">
                 <img class="comment-card__poster" src="assets/images/posters/korean-romance/sin-and-love.webp" alt="">
                 <h3>Quang Huy <span><i class="bi bi-gender-male"></i></span></h3>
                 <p>Nhịp phim chắc tay, tình tiết đến đoạn này là không thể bỏ qua.</p>
-                <a href="pages/movie-detail.html?id=sin-and-love"><i class="bi bi-play-fill"></i> Tình Yêu Và Tội Lỗi</a>
+                <a href="pages/movie-detail.html"><i class="bi bi-play-fill"></i> Tình Yêu Và Tội Lỗi</a>
               </article>
             </div>
             <div class="community-insights">
               <section class="community-list" aria-labelledby="trending-title">
                 <h3 id="trending-title"><i class="bi bi-collection-fill"></i> Sôi nổi nhất</h3>
                 <ol class="ranked-list">
-                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt=""><a href="pages/movie-detail.html?id=can-this-love-be-translated">Tiếng yêu này anh dịch được không?</a></li>
-                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/serendipitys-embrace.webp" alt=""><a href="pages/movie-detail.html?id=serendipitys-embrace">Phải Chăng Là Định Mệnh?</a></li>
-                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt=""><a href="pages/movie-detail.html?id=my-bias-my-boss">Sếp Chính Là Thần Tượng</a></li>
-                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/seven-days-of-romance.jpg" alt=""><a href="pages/movie-detail.html?id=seven-days-of-romance">7 Ngày Lãng Mạn</a></li>
-                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/spooky-in-love.webp" alt=""><a href="pages/movie-detail.html?id=spooky-in-love">Chuyện tình ma quái</a></li>
+                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt=""><a href="pages/movie-detail.html">Tiếng yêu này anh dịch được không?</a></li>
+                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/serendipitys-embrace.webp" alt=""><a href="pages/movie-detail.html">Phải Chăng Là Định Mệnh?</a></li>
+                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt=""><a href="pages/movie-detail.html">Sếp Chính Là Thần Tượng</a></li>
+                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/seven-days-of-romance.jpg" alt=""><a href="pages/movie-detail.html">7 Ngày Lãng Mạn</a></li>
+                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/spooky-in-love.webp" alt=""><a href="pages/movie-detail.html">Chuyện tình ma quái</a></li>
                 </ol>
                 <a class="community-more" href="pages/category.html">Xem thêm</a>
               </section>
               <section class="community-list" aria-labelledby="favorite-title">
                 <h3 id="favorite-title"><i class="bi bi-heart-fill"></i> Yêu thích nhất</h3>
                 <ol class="ranked-list">
-                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/sin-and-love.webp" alt=""><a href="pages/movie-detail.html?id=sin-and-love">Tình Yêu Và Tội Lỗi</a></li>
-                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt=""><a href="pages/movie-detail.html?id=my-bias-my-boss">Sếp Chính Là Thần Tượng</a></li>
-                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/terius-behind-me.jpg" alt=""><a href="pages/movie-detail.html?id=terius-behind-me">Điệp Viên Terius</a></li>
-                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/seven-days-of-romance.jpg" alt=""><a href="pages/movie-detail.html?id=seven-days-of-romance">7 Ngày Lãng Mạn</a></li>
-                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/mirror-of-the-witch.jpg" alt=""><a href="pages/movie-detail.html?id=mirror-of-the-witch">Phù Thủy Trong Gương</a></li>
+                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/sin-and-love.webp" alt=""><a href="pages/movie-detail.html">Tình Yêu Và Tội Lỗi</a></li>
+                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt=""><a href="pages/movie-detail.html">Sếp Chính Là Thần Tượng</a></li>
+                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/terius-behind-me.jpg" alt=""><a href="pages/movie-detail.html">Điệp Viên Terius</a></li>
+                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/seven-days-of-romance.jpg" alt=""><a href="pages/movie-detail.html">7 Ngày Lãng Mạn</a></li>
+                  <li><span class="rank-change"><i class="bi bi-graph-up-arrow"></i></span><img src="assets/images/posters/korean-romance/mirror-of-the-witch.jpg" alt=""><a href="pages/movie-detail.html">Phù Thủy Trong Gương</a></li>
                 </ol>
                 <a class="community-more" href="pages/category.html">Xem thêm</a>
               </section>
@@ -230,7 +198,12 @@
               </section>
               <section class="community-list" aria-labelledby="latest-comments-title">
                 <h3 id="latest-comments-title"><i class="bi bi-lightning-charge-fill"></i> Bình luận mới</h3>
-                <div class="latest-comments" data-ro-latest data-limit="4"></div>
+                <div class="latest-comments">
+                  <a href="pages/movie-detail.html"><img src="assets/images/posters/korean-romance/serendipitys-embrace.webp" alt=""><span><strong>Yến Nhi</strong><em>Phim ấm áp quá, xem mà thấy dễ chịu.</em><small><i class="bi bi-play-fill"></i> Phải Chăng Là Định Mệnh?</small></span></a>
+                  <a href="pages/movie-detail.html"><img src="assets/images/posters/korean-romance/spooky-in-love.webp" alt=""><span><strong>Khánh Linh</strong><em>Đoạn này cuốn thật sự, hóng tập tiếp theo.</em><small><i class="bi bi-play-fill"></i> Chuyện tình ma quái</small></span></a>
+                  <a href="pages/movie-detail.html"><img src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt=""><span><strong>Thanh Tùng</strong><em>Cặp chính hợp nhau ghê, mê quá.</em><small><i class="bi bi-play-fill"></i> Sếp Chính Là Thần Tượng</small></span></a>
+                  <a href="pages/movie-detail.html"><img src="assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt=""><span><strong>Mai Phương</strong><em>Đúng kiểu phim để thư giãn cuối tuần.</em><small><i class="bi bi-play-fill"></i> Tiếng yêu này anh dịch được không?</small></span></a>
+                </div>
               </section>
             </div>
           </div>
@@ -244,52 +217,52 @@
             </div>
           </div>
           <div class="top-ten-row">
-            <a class="top-ten-card" href="pages/movie-detail.html?id=can-this-love-be-translated">
+            <a class="top-ten-card" href="pages/movie-detail.html">
               <span class="top-ten-card__rank">1</span>
               <span class="top-ten-card__poster"><img src="assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt="Tiếng yêu này anh dịch được không?"></span>
               <span class="top-ten-card__info"><strong>Tiếng yêu này anh dịch được không?</strong><small>Can This Love Be Translated? · Tập 12</small></span>
             </a>
-            <a class="top-ten-card" href="pages/movie-detail.html?id=my-bias-my-boss">
+            <a class="top-ten-card" href="pages/movie-detail.html">
               <span class="top-ten-card__rank">2</span>
               <span class="top-ten-card__poster"><img src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt="Sếp Chính Là Thần Tượng"></span>
               <span class="top-ten-card__info"><strong>Sếp Chính Là Thần Tượng</strong><small>My Bias, My Boss · Tập 10</small></span>
             </a>
-            <a class="top-ten-card" href="pages/movie-detail.html?id=serendipitys-embrace">
+            <a class="top-ten-card" href="pages/movie-detail.html">
               <span class="top-ten-card__rank">3</span>
               <span class="top-ten-card__poster"><img src="assets/images/posters/korean-romance/serendipitys-embrace.webp" alt="Phải Chăng Là Định Mệnh?"></span>
               <span class="top-ten-card__info"><strong>Phải Chăng Là Định Mệnh?</strong><small>Serendipity's Embrace · Tập 8</small></span>
             </a>
-            <a class="top-ten-card" href="pages/movie-detail.html?id=seven-days-of-romance">
+            <a class="top-ten-card" href="pages/movie-detail.html">
               <span class="top-ten-card__rank">4</span>
               <span class="top-ten-card__poster"><img src="assets/images/posters/korean-romance/seven-days-of-romance.jpg" alt="7 Ngày Lãng Mạn"></span>
               <span class="top-ten-card__info"><strong>7 Ngày Lãng Mạn</strong><small>7 Days of Romance · Tập 10</small></span>
             </a>
-            <a class="top-ten-card" href="pages/movie-detail.html?id=spooky-in-love">
+            <a class="top-ten-card" href="pages/movie-detail.html">
               <span class="top-ten-card__rank">5</span>
               <span class="top-ten-card__poster"><img src="assets/images/posters/korean-romance/spooky-in-love.webp" alt="Chuyện tình ma quái"></span>
               <span class="top-ten-card__info"><strong>Chuyện tình ma quái</strong><small>Spooky in Love · Tập 12</small></span>
             </a>
-            <a class="top-ten-card" href="pages/movie-detail.html?id=sin-and-love">
+            <a class="top-ten-card" href="pages/movie-detail.html">
               <span class="top-ten-card__rank">6</span>
               <span class="top-ten-card__poster"><img src="assets/images/posters/korean-romance/sin-and-love.webp" alt="Tình Yêu Và Tội Lỗi"></span>
               <span class="top-ten-card__info"><strong>Tình Yêu Và Tội Lỗi</strong><small>Sin And Love · Tập 10</small></span>
             </a>
-            <a class="top-ten-card" href="pages/movie-detail.html?id=terius-behind-me">
+            <a class="top-ten-card" href="pages/movie-detail.html">
               <span class="top-ten-card__rank">7</span>
               <span class="top-ten-card__poster"><img src="assets/images/posters/korean-romance/terius-behind-me.jpg" alt="Điệp Viên Terius"></span>
               <span class="top-ten-card__info"><strong>Điệp Viên Terius</strong><small>Terius Behind Me · Tập 16</small></span>
             </a>
-            <a class="top-ten-card" href="pages/movie-detail.html?id=mirror-of-the-witch">
+            <a class="top-ten-card" href="pages/movie-detail.html">
               <span class="top-ten-card__rank">8</span>
               <span class="top-ten-card__poster"><img src="assets/images/posters/korean-romance/mirror-of-the-witch.jpg" alt="Phù Thủy Trong Gương"></span>
               <span class="top-ten-card__info"><strong>Phù Thủy Trong Gương</strong><small>Mirror Of The Witch · Tập 20</small></span>
             </a>
-            <a class="top-ten-card" href="pages/movie-detail.html?id=saimdang-lights-diary">
+            <a class="top-ten-card" href="pages/movie-detail.html">
               <span class="top-ten-card__rank">9</span>
               <span class="top-ten-card__poster"><img src="assets/images/posters/korean-romance/saimdang-lights-diary.jpg" alt="Saimdang, Nhật Ký Ánh Sáng"></span>
               <span class="top-ten-card__info"><strong>Saimdang, Nhật Ký Ánh Sáng</strong><small>Saimdang, Lights Diary · Tập 30</small></span>
             </a>
-            <a class="top-ten-card" href="pages/movie-detail.html?id=transit-love">
+            <a class="top-ten-card" href="pages/movie-detail.html">
               <span class="top-ten-card__rank">10</span>
               <span class="top-ten-card__poster"><img src="assets/images/posters/korean-romance/transit-love.jpg" alt="Transit Love"></span>
               <span class="top-ten-card__info"><strong>Transit Love</strong><small>EXchange · Tập 20</small></span>
@@ -297,7 +270,7 @@
           </div>
         </div>
       </section>
-      <section class="page-section home-schedule" aria-labelledby="home-schedule-title">
+      <section class="page-section" aria-labelledby="home-schedule-title">
         <div class="home-content-wide">
           <div class="section-heading">
             <div>
@@ -307,16 +280,16 @@
           </div>
           <div class="schedule-grid">
             <article class="schedule-item">
-              <time datetime="2026-11-13T09:00">09:00</time><img src="assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt="Tiếng yêu này anh dịch được không?"><div class="schedule-item__body"><span class="pill">Tập 12</span><h2>Tiếng yêu này anh dịch được không?</h2><p>Can This Love Be Translated? · Phụ đề Việt</p></div><a class="btn btn-ghost btn-sm" href="pages/watch.html?id=can-this-love-be-translated&amp;tap=12">Xem ngay</a>
+              <time datetime="2026-09-12T09:00">09:00</time><img src="assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt="Tiếng yêu này anh dịch được không?"><div class="schedule-item__body"><span class="pill">Tập 12</span><h2>Tiếng yêu này anh dịch được không?</h2><p>Can This Love Be Translated? · Phụ đề Việt</p></div><a class="btn btn-ghost btn-sm" href="pages/watch.html?tap=12">Xem ngay</a>
             </article>
             <article class="schedule-item">
-              <time datetime="2026-11-13T12:00">12:00</time><img src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt="Sếp Chính Là Thần Tượng"><div class="schedule-item__body"><span class="pill">Tập 10</span><h2>Sếp Chính Là Thần Tượng</h2><p>My Bias, My Boss · Phụ đề Việt</p></div><a class="btn btn-ghost btn-sm" href="pages/watch.html?id=my-bias-my-boss&amp;tap=10">Xem ngay</a>
+              <time datetime="2026-09-12T12:00">12:00</time><img src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt="Sếp Chính Là Thần Tượng"><div class="schedule-item__body"><span class="pill">Tập 10</span><h2>Sếp Chính Là Thần Tượng</h2><p>My Bias, My Boss · Phụ đề Việt</p></div><a class="btn btn-ghost btn-sm" href="pages/watch.html?tap=10">Xem ngay</a>
             </article>
             <article class="schedule-item">
-              <time datetime="2026-11-13T18:30">18:30</time><img src="assets/images/posters/korean-romance/serendipitys-embrace.webp" alt="Phải Chăng Là Định Mệnh?"><div class="schedule-item__body"><span class="pill">Tập 8</span><h2>Phải Chăng Là Định Mệnh?</h2><p>Serendipity's Embrace · Phụ đề Việt</p></div><a class="btn btn-ghost btn-sm" href="pages/watch.html?id=serendipitys-embrace&amp;tap=8">Đặt lịch nhắc</a>
+              <time datetime="2026-09-12T18:30">18:30</time><img src="assets/images/posters/korean-romance/serendipitys-embrace.webp" alt="Phải Chăng Là Định Mệnh?"><div class="schedule-item__body"><span class="pill">Tập 8</span><h2>Phải Chăng Là Định Mệnh?</h2><p>Serendipity's Embrace · Phụ đề Việt</p></div><a class="btn btn-ghost btn-sm" href="pages/watch.html?tap=8">Xem ngay</a>
             </article>
             <article class="schedule-item">
-              <time datetime="2026-11-13T21:00">21:00</time><img src="assets/images/posters/korean-romance/spooky-in-love.webp" alt="Chuyện tình ma quái"><div class="schedule-item__body"><span class="pill">Tập 12</span><h2>Chuyện tình ma quái</h2><p>Spooky in Love · Phụ đề Việt</p></div><a class="btn btn-ghost btn-sm" href="pages/watch.html?id=spooky-in-love&amp;tap=12">Đặt lịch nhắc</a>
+              <time datetime="2026-09-12T21:00">21:00</time><img src="assets/images/posters/korean-romance/spooky-in-love.webp" alt="Chuyện tình ma quái"><div class="schedule-item__body"><span class="pill">Tập 12</span><h2>Chuyện tình ma quái</h2><p>Spooky in Love · Phụ đề Việt</p></div><a class="btn btn-ghost btn-sm" href="pages/watch.html?tap=12">Xem ngay</a>
             </article>
           </div>
         </div>
@@ -332,7 +305,7 @@
           </div>
           <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3 g-lg-4">
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=can-this-love-be-translated">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt=
                 "Tiếng yêu này anh dịch được không?"><span class="movie-card__status">Tập 12</span><span class=
@@ -344,7 +317,7 @@
               </div></a>
             </div>
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=my-bias-my-boss">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt=
                 "Sếp Chính Là Thần Tượng"><span class="movie-card__status">Tập 10</span><span class=
@@ -356,7 +329,7 @@
               </div></a>
             </div>
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=serendipitys-embrace">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/serendipitys-embrace.webp" alt="Phải Chăng Là Định Mệnh?"><span class=
                 "movie-card__status">Tập 8</span><span class="movie-card__quality">HD</span>
@@ -367,7 +340,7 @@
               </div></a>
             </div>
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=seven-days-of-romance">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/seven-days-of-romance.jpg" alt=
                 "7 Ngày Lãng Mạn"><span class="movie-card__status">Tập 10</span><span class=
@@ -379,7 +352,7 @@
               </div></a>
             </div>
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=spooky-in-love">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/spooky-in-love.webp" alt=
                 "Chuyện tình ma quái"><span class="movie-card__status">Tập 12</span><span class=
@@ -391,7 +364,7 @@
               </div></a>
             </div>
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=sin-and-love">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/sin-and-love.webp" alt=
                 "Tình Yêu Và Tội Lỗi"><span class="movie-card__status">Tập 10</span><span class=
@@ -405,6 +378,15 @@
           </div>
         </div>
       </section>
+      <section class="page-section" aria-labelledby="china-title">
+        <div class="container">
+          <div class="section-heading">
+            <div><h2 id="china-title">Phim Trung Quốc nổi bật</h2><p>Những câu chuyện từ cổ trang đến hiện đại.</p></div>
+            <a class="view-all text-accent fw-bold" href="pages/category.html?loc=china">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3 g-lg-4" data-country-grid></div>
+        </div>
+      </section>
       <section class="page-section">
         <div class="container">
           <div class="section-heading">
@@ -416,7 +398,7 @@
           </div>
           <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3 g-lg-4">
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=terius-behind-me">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/terius-behind-me.jpg" alt=
                 "Điệp Viên Terius"><span class="movie-card__status">Tập 16</span><span class=
@@ -428,7 +410,7 @@
               </div></a>
             </div>
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=mirror-of-the-witch">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/mirror-of-the-witch.jpg" alt=
                 "Phù Thủy Trong Gương"><span class="movie-card__status">Tập 20</span><span class=
@@ -440,7 +422,7 @@
               </div></a>
             </div>
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=saimdang-lights-diary">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/saimdang-lights-diary.jpg" alt=
                 "Saimdang, Nhật Ký Ánh Sáng"><span class="movie-card__status">Tập 30</span><span class=
@@ -452,7 +434,7 @@
               </div></a>
             </div>
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=transit-love">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/transit-love.jpg" alt=
                 "Transit Love"><span class="movie-card__status">Tập 20</span><span class=
@@ -464,7 +446,7 @@
               </div></a>
             </div>
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=can-this-love-be-translated">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt=
                 "Tiếng yêu này anh dịch được không?"><span class="movie-card__status">Tập 12</span><span class=
@@ -476,7 +458,7 @@
               </div></a>
             </div>
             <div class="col">
-              <a class="movie-card" href="pages/movie-detail.html?id=my-bias-my-boss">
+              <a class="movie-card" href="pages/movie-detail.html">
               <div class="movie-card__poster">
                 <img src="assets/images/posters/korean-romance/my-bias-my-boss.webp" alt=
                 "Sếp Chính Là Thần Tượng"><span class="movie-card__status">Tập 10</span><span class=
@@ -502,9 +484,6 @@
           <div class="col-6 col-lg-3">
             <h2 class="footer-title">Khám phá</h2>
             <ul class="footer-links">
-              <li>
-                <a href="index.html">Trang chủ</a>
-              </li>
               <li>
                 <a href="pages/category.html">Danh mục</a>
               </li>
@@ -537,13 +516,6 @@
       </div>
     </footer>
   </div>
-  <script defer src="assets/js/data.js"></script>
-  <script defer src="assets/js/config.js"></script>
-  <script defer src="assets/js/comments.js"></script>
   <script defer src="assets/js/app.js"></script>
-  <button class="scroll-to-top" type="button" data-scroll-to-top hidden>
-    <span>Quay lại đầu trang</span>
-    <i class="bi bi-chevron-double-up" aria-hidden="true"></i>
-  </button>
 </body>
 </html>

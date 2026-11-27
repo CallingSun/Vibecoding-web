@@ -13,19 +13,16 @@
   <link href="../assets/css/components.css" rel="stylesheet">
   <link href="../assets/css/pages.css" rel="stylesheet">
   <link href="../assets/css/responsive.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&amp;icon_names=person&amp;display=block" rel="stylesheet">
-  <link href="../assets/css/auth.css" rel="stylesheet">
-  <script defer src="../assets/js/auth.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Đi tới nội dung chính</a>
   <div class="site-shell">
     <header class="site-header">
       <div class="container">
         <div class="header-row">
-          <a class="brand" href="../index.html" aria-label="Học viện Ngân hàng - Trang chủ"><img src=
-          "../assets/logo/hvnh1.png" alt="Học viện Ngân hàng"></a>
+          <a class="brand" href="../index.html" aria-label="RoPhim - Trang chủ"><img src=
+          "../assets/logo/hvnh2.png" alt="BAV Học viện Ngân hàng"></a>
           <nav class="desktop-nav" aria-label="Điều hướng chính">
-            <a href="../index.html">Trang chủ</a>
             <a href="category.html">Chủ đề</a>
             <details class="nav-dropdown nav-dropdown--genres">
               <summary>Thể loại <i class="bi bi-caret-down-fill" aria-hidden="true"></i></summary>
@@ -48,11 +45,6 @@
             <a href="schedule.html">Lịch chiếu</a>
           </nav>
           <div class="header-actions">
-            <a class="account-link" data-account-login href="login.html" aria-label="Đăng nhập"><span class="material-symbols-outlined" aria-hidden="true">person</span></a>
-            <details class="account-menu" data-account-menu hidden>
-              <summary aria-label="Tài khoản user"><span class="material-symbols-outlined" aria-hidden="true">person</span><span class="account-name">user</span></summary>
-              <div class="account-menu__panel"><a href="favorites.html">Danh sách yêu thích</a><button type="button" data-account-logout>Đăng xuất</button></div>
-            </details>
             <form class="header-search" action="search.html" method="get" role="search">
               <input type="search" name="q" aria-label="Tìm kiếm phim" placeholder="Tìm phim, diễn viên">
               <button type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
@@ -60,6 +52,9 @@
             <a class="search-link header-search-mobile" href="search.html" aria-label="Tìm kiếm"><i class=
             "bi bi-search"></i></a><a class="header-saved" href="favorites.html"><i class=
             "bi bi-heart"></i> Danh sách</a>
+            <a class="btn btn-accent header-login" href="login.html" aria-label="Đăng nhập">
+              <i class="bi bi-person" aria-hidden="true"></i><span>Đăng nhập</span>
+            </a>
           </div>
           <details class="mobile-menu">
             <summary aria-label="Mở menu">
@@ -103,9 +98,9 @@
               <p data-search-count="">Gợi ý cho bạn 6 tựa phim đang được quan tâm.</p>
             </div>
           </div>
-          <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3 g-lg-4">
+          <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3 g-lg-4" data-search-grid>
             <div class="col" data-search-card="Tiếng yêu này anh dịch được không Can This Love Be Translated 2026 Kim Seon-ho Go Youn-jung">
-              <a class="movie-card" href="movie-detail.html?id=can-this-love-be-translated">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt=
                 "Tiếng yêu này anh dịch được không?"><span class="movie-card__status">Tập 12</span><span class=
@@ -117,7 +112,7 @@
               </div></a>
             </div>
             <div class="col" data-search-card="Sếp Chính Là Thần Tượng My Bias My Boss 2026 Chae Jong-hyeop Kim Se-jeong">
-              <a class="movie-card" href="movie-detail.html?id=my-bias-my-boss">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/my-bias-my-boss.webp" alt=
                 "Sếp Chính Là Thần Tượng"><span class="movie-card__status">Tập 10</span><span class=
@@ -129,7 +124,7 @@
               </div></a>
             </div>
             <div class="col" data-search-card="Phải Chăng Là Định Mệnh Serendipitys Embrace 2024 Kim So-hyun Chae Jong-hyeop">
-              <a class="movie-card" href="movie-detail.html?id=serendipitys-embrace">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/serendipitys-embrace.webp" alt=
                 "Phải Chăng Là Định Mệnh?"><span class="movie-card__status">Tập 8</span><span class=
@@ -141,7 +136,7 @@
               </div></a>
             </div>
             <div class="col" data-search-card="7 Ngày Lãng Mạn 7 Days of Romance 2020">
-              <a class="movie-card" href="movie-detail.html?id=seven-days-of-romance">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/seven-days-of-romance.jpg" alt=
                 "7 Ngày Lãng Mạn"><span class="movie-card__status">Tập 10</span><span class=
@@ -153,7 +148,7 @@
               </div></a>
             </div>
             <div class="col" data-search-card="Chuyện tình ma quái Spooky in Love 2025">
-              <a class="movie-card" href="movie-detail.html?id=spooky-in-love">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/spooky-in-love.webp" alt=
                 "Chuyện tình ma quái"><span class="movie-card__status">Tập 12</span><span class=
@@ -165,7 +160,7 @@
               </div></a>
             </div>
             <div class="col" data-search-card="Tình Yêu Và Tội Lỗi Sin And Love 2025">
-              <a class="movie-card" href="movie-detail.html?id=sin-and-love">
+              <a class="movie-card" href="movie-detail.html">
               <div class="movie-card__poster">
                 <img src="../assets/images/posters/korean-romance/sin-and-love.webp" alt=
                 "Tình Yêu Và Tội Lỗi"><span class="movie-card__status">Tập 10</span><span class=
@@ -196,9 +191,6 @@
           <div class="col-6 col-lg-3">
             <h2 class="footer-title">Khám phá</h2>
             <ul class="footer-links">
-              <li>
-                <a href="../index.html">Trang chủ</a>
-              </li>
               <li>
                 <a href="category.html">Danh mục</a>
               </li>
@@ -231,11 +223,6 @@
       </div>
     </footer>
   </div>
-  <script defer src="../assets/js/data.js"></script>
   <script defer src="../assets/js/app.js"></script>
-  <button class="scroll-to-top" type="button" data-scroll-to-top hidden>
-    <span>Quay lại đầu trang</span>
-    <i class="bi bi-chevron-double-up" aria-hidden="true"></i>
-  </button>
 </body>
 </html>

@@ -13,19 +13,16 @@
   <link href="../assets/css/components.css" rel="stylesheet">
   <link href="../assets/css/pages.css" rel="stylesheet">
   <link href="../assets/css/responsive.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&amp;icon_names=person&amp;display=block" rel="stylesheet">
-  <link href="../assets/css/auth.css" rel="stylesheet">
-  <script defer src="../assets/js/auth.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Đi tới nội dung chính</a>
   <div class="site-shell">
     <header class="site-header">
       <div class="container">
         <div class="header-row">
-          <a class="brand" href="../index.html" aria-label="Học viện Ngân hàng - Trang chủ"><img src=
-          "../assets/logo/hvnh1.png" alt="Học viện Ngân hàng"></a>
+          <a class="brand" href="../index.html" aria-label="RoPhim - Trang chủ"><img src=
+          "../assets/logo/hvnh2.png" alt="BAV Học viện Ngân hàng"></a>
           <nav class="desktop-nav" aria-label="Điều hướng chính">
-            <a href="../index.html">Trang chủ</a>
             <a href="category.html">Chủ đề</a>
             <details class="nav-dropdown nav-dropdown--genres">
               <summary>Thể loại <i class="bi bi-caret-down-fill" aria-hidden="true"></i></summary>
@@ -48,11 +45,6 @@
             <a href="schedule.html">Lịch chiếu</a>
           </nav>
           <div class="header-actions">
-            <a class="account-link" data-account-login href="login.html" aria-label="Đăng nhập"><span class="material-symbols-outlined" aria-hidden="true">person</span></a>
-            <details class="account-menu" data-account-menu hidden>
-              <summary aria-label="Tài khoản user"><span class="material-symbols-outlined" aria-hidden="true">person</span><span class="account-name">user</span></summary>
-              <div class="account-menu__panel"><a href="favorites.html">Danh sách yêu thích</a><button type="button" data-account-logout>Đăng xuất</button></div>
-            </details>
             <form class="header-search" action="search.html" method="get" role="search">
               <input type="search" name="q" aria-label="Tìm kiếm phim" placeholder="Tìm phim, diễn viên">
               <button type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
@@ -60,6 +52,9 @@
             <a class="search-link header-search-mobile" href="search.html" aria-label="Tìm kiếm"><i class=
             "bi bi-search"></i></a><a class="header-saved" href="favorites.html"><i class=
             "bi bi-heart"></i> Danh sách</a>
+            <a class="btn btn-accent header-login" href="login.html" aria-label="Đăng nhập">
+              <i class="bi bi-person" aria-hidden="true"></i><span>Đăng nhập</span>
+            </a>
           </div>
           <details class="mobile-menu">
             <summary aria-label="Mở menu">
@@ -81,84 +76,60 @@
       </div>
     </header>
     <main id="main-content">
-      <section class="about-hero">
+      <section class="page-section">
         <div class="container">
           <nav class="site-breadcrumb" aria-label="Breadcrumb">
             <a href="../index.html">Trang chủ</a><i class="bi bi-chevron-right"></i><span>Về RoPhim</span>
           </nav>
           <div class="row align-items-center g-4">
-            <div class="col-lg-6">
-              <div class="about-hero__copy">
-                <span class="hero-kicker">Không gian khám phá phim</span>
-                <h1 class="about-hero__title">Tìm một bộ phim hay cho <span>tối nay.</span></h1>
-                <p class="about-hero__lead">RoPhim giúp bạn khám phá phim lẻ, phim bộ và hoạt hình từ
-                nhiều quốc gia theo cách đơn giản, trực quan và dễ theo dõi.</p>
-                <p class="about-hero__summary">Từ phim mới cập nhật đến những tựa được yêu thích, các
-                lựa chọn được sắp xếp để bạn nhanh chóng tìm thấy điều muốn xem.</p>
-                <div class="about-hero__actions">
-                  <a class="btn btn-accent" href="category.html"><i class="bi bi-compass"></i> Khám phá phim</a>
-                  <a class="btn btn-ghost" href="search.html"><i class="bi bi-search"></i> Tìm kiếm</a>
-                </div>
-                <div class="about-hero__facts" aria-label="Các cách khám phá phim">
-                  <span><i class="bi bi-grid-3x3-gap"></i> Theo thể loại</span>
-                  <span><i class="bi bi-globe2"></i> Theo quốc gia</span>
-                  <span><i class="bi bi-heart"></i> Lưu phim yêu thích</span>
-                </div>
-              </div>
+            <div class="col-lg-7">
+              <span class="pill pill--accent">RoPhim</span>
+              <h1 class="display-5 fw-bold mt-3 mb-3">Tìm một bộ phim hay cho tối nay</h1>
+              <p class="text-subtle fs-5">RoPhim là nơi bạn khám phá phim lẻ, phim bộ và hoạt hình từ
+              nhiều quốc gia, theo cách đơn giản và dễ theo dõi.</p>
+              <p class="text-subtle">Từ những bộ phim mới cập nhật đến các tựa được yêu thích, mọi nội
+              dung đều được sắp xếp để bạn nhanh chóng tìm được điều mình muốn xem.</p>
             </div>
-            <div class="col-lg-6">
-              <div class="about-art" aria-hidden="true">
-                <div class="about-art__backdrop">
-                  <img src="../assets/images/posters/korean-romance/can-this-love-be-translated-backdrop.webp" alt="">
-                </div>
-                <figure class="about-art__poster about-art__poster--one">
-                  <img src="../assets/images/posters/korean-romance/can-this-love-be-translated.webp" alt="">
-                  <figcaption>Tiếng yêu này anh dịch được không?</figcaption>
-                </figure>
-                <figure class="about-art__poster about-art__poster--two">
-                  <img src="../assets/images/posters/korean-romance/my-bias-my-boss.webp" alt="">
-                  <figcaption>Sếp Chính Là Thần Tượng</figcaption>
-                </figure>
-                <figure class="about-art__poster about-art__poster--three">
-                  <img src="../assets/images/posters/korean-romance/serendipitys-embrace.webp" alt="">
-                  <figcaption>Phải Chăng Là Định Mệnh?</figcaption>
-                </figure>
-                <div class="about-art__note"><i class="bi bi-stars"></i> Chọn phim theo tâm trạng</div>
+            <div class="col-lg-5">
+              <div class="details-panel">
+                <h2>RoPhim có gì?</h2>
+                <ul class="mb-0 text-subtle ps-3">
+                  <li class="mb-2">Phim được phân loại theo quốc gia, thể loại và định dạng.</li>
+                  <li class="mb-2">Trang thông tin rõ ràng trước khi bạn bắt đầu xem.</li>
+                  <li class="mb-2">Danh sách riêng cho những tựa bạn muốn xem sau.</li>
+                  <li>Trải nghiệm nhất quán trên điện thoại, máy tính bảng và desktop.</li>
+                </ul>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section class="page-section about-features-section">
+      <section class="page-section">
         <div class="container">
           <div class="section-heading">
             <div>
-              <span class="section-eyebrow">Trải nghiệm RoPhim</span>
               <h2>Khám phá theo cách của bạn</h2>
-              <p>Những công cụ cần thiết để tìm, chọn và lưu lại bộ phim bạn yêu thích.</p>
+              <p>Chọn một danh mục, tìm nhanh tên phim hoặc lưu lại tựa bạn đang quan tâm.</p>
             </div>
           </div>
           <div class="row g-3">
             <div class="col-md-4">
-              <article class="about-card about-card--feature">
-                <span class="about-card__icon"><i class="bi bi-collection-play"></i></span>
-                <span class="about-card__index">01 / KHÁM PHÁ</span>
+              <article class="about-card">
+                <i class="bi bi-phone"></i>
                 <h2>Phim mới mỗi ngày</h2>
                 <p>Theo dõi các tựa mới cập nhật và những bộ phim đang được quan tâm.</p>
               </article>
             </div>
             <div class="col-md-4">
-              <article class="about-card about-card--feature">
-                <span class="about-card__icon"><i class="bi bi-search"></i></span>
-                <span class="about-card__index">02 / TÌM KIẾM</span>
+              <article class="about-card">
+                <i class="bi bi-grid-3x3-gap"></i>
                 <h2>Dễ tìm, dễ xem</h2>
                 <p>Tìm theo tên phim, duyệt danh mục hoặc chọn nhanh theo quốc gia yêu thích.</p>
               </article>
             </div>
             <div class="col-md-4">
-              <article class="about-card about-card--feature">
-                <span class="about-card__icon"><i class="bi bi-bookmark-heart"></i></span>
-                <span class="about-card__index">03 / LƯU LẠI</span>
+              <article class="about-card">
+                <i class="bi bi-universal-access"></i>
                 <h2>Lưu cho lần sau</h2>
                 <p>Đánh dấu những tựa bạn thích để quay lại bất cứ khi nào có thời gian.</p>
               </article>
@@ -205,9 +176,6 @@
             <h2 class="footer-title">Khám phá</h2>
             <ul class="footer-links">
               <li>
-                <a href="../index.html">Trang chủ</a>
-              </li>
-              <li>
                 <a href="category.html">Danh mục</a>
               </li>
               <li>
@@ -239,11 +207,6 @@
       </div>
     </footer>
   </div>
-  <script defer src="../assets/js/data.js"></script>
   <script defer src="../assets/js/app.js"></script>
-  <button class="scroll-to-top" type="button" data-scroll-to-top hidden>
-    <span>Quay lại đầu trang</span>
-    <i class="bi bi-chevron-double-up" aria-hidden="true"></i>
-  </button>
 </body>
 </html>
